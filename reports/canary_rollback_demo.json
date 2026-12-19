@@ -1,0 +1,54 @@
+{
+  "verdict": "ROLLBACK",
+  "confidence": 1.0,
+  "reasons": [
+    "median latency regressed +316% vs baseline (p=0.0000)"
+  ],
+  "checks": [
+    {
+      "check": "SLO p95 latency",
+      "value": 92.29,
+      "limit": 300.0,
+      "pass": true
+    },
+    {
+      "check": "SLO error rate",
+      "value": 0.0,
+      "limit": 0.01,
+      "pass": true
+    },
+    {
+      "check": "EWMA latency spikes",
+      "value": 4,
+      "limit": "10% of probes",
+      "pass": true
+    },
+    {
+      "check": "Latency regression vs baseline (Mann Whitney U)",
+      "value": "median +316%, p=0.0000",
+      "limit": "p<0.01 and >25%",
+      "pass": false
+    },
+    {
+      "check": "Error rate vs baseline (z test)",
+      "value": "p=1.0000",
+      "limit": "p<0.05",
+      "pass": true
+    }
+  ],
+  "canary": {
+    "p50": 78.92,
+    "p95": 92.29,
+    "mean": 78.31,
+    "errorRate": 0.0,
+    "errors": 0
+  },
+  "baseline": {
+    "p50": 18.96,
+    "p95": 29.55,
+    "mean": 17.93,
+    "errorRate": 0.0,
+    "errors": 0,
+    "recordedAt": "2026-12-19T07:02:29.694141+00:00"
+  }
+}

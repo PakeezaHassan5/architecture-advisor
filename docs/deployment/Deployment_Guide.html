@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Deployment Guide · AI Architecture Advisor</title>
+<style>
+  @page { size: A4; margin: 18mm 17mm 18mm 17mm;
+    @bottom-center { content: "AI Architecture Advisor · Deployment Guide  ·  Page " counter(page); font: 8.5pt "Segoe UI", sans-serif; color: #9a7b62; }
+  }
+  @page :first { @bottom-center { content: none; } }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #332014; font-size: 10.5pt; line-height: 1.55; margin: 0; }
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; color: #332014; line-height: 1.2; }
+  h2 { font-size: 19pt; margin: 0 0 4mm; padding-bottom: 2mm; border-bottom: 2px solid #e6d6c3; break-after: avoid; }
+  h3 { font-size: 12.5pt; margin: 6mm 0 2mm; color: #865634; break-after: avoid; }
+  p { margin: 0 0 2.6mm; }
+  a { color: #865634; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 9.3pt; background: #f4ece1; border: 1px solid #e6d6c3; border-radius: 3px; padding: 0 3px; }
+  pre { font-family: Consolas, "Courier New", monospace; font-size: 9.3pt; background: #2b1a10; color: #f4ece1; border-radius: 6px; padding: 3mm 4mm; margin: 1.5mm 0 3.5mm; white-space: pre-wrap; word-break: break-word; break-inside: avoid; }
+  pre .c { color: #c9a27e; }
+  ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
+  li { margin-bottom: 1.2mm; }
+  .part { break-before: page; }
+  .part_tag { display: inline-block; font: 700 8pt "Segoe UI", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #fff; background: #865634; border-radius: 20px; padding: 1mm 3mm; margin-bottom: 2mm; }
+  .lead { font-size: 11pt; color: #5c4030; }
+  .box { border-radius: 6px; padding: 3mm 4mm; margin: 3mm 0 4mm; break-inside: avoid; border-left: 4px solid; }
+  .box b.t { display: block; margin-bottom: 1mm; }
+  .tip { background: #eef4ea; border-color: #4f7a45; }
+  .warn { background: #fbeee6; border-color: #b45a2e; }
+  .info { background: #f4ece1; border-color: #b27848; }
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9.6pt; break-inside: avoid; }
+  th { background: #332014; color: #f4ece1; text-align: left; padding: 2mm 2.5mm; font-weight: 600; }
+  td { border-bottom: 1px solid #e6d6c3; padding: 2mm 2.5mm; vertical-align: top; }
+  tr:nth-child(even) td { background: #faf5ee; }
+  .step { display: flex; gap: 3.5mm; margin: 0 0 3mm; break-inside: avoid; }
+  .num { flex: 0 0 7mm; height: 7mm; border-radius: 50%; background: #865634; color: #fff; font-weight: 700; font-size: 9.5pt; display: flex; align-items: center; justify-content: center; margin-top: .5mm; }
+  .step > div:last-child { flex: 1; min-width: 0; }
+  .ui { font-weight: 600; color: #6b4227; }
+  .check { list-style: none; padding-left: 0; }
+  .check li::before { content: "\2610"; color: #865634; font-size: 12pt; margin-right: 2.5mm; }
+
+  /* cover */
+  .cover { height: 258mm; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(150deg, #4a2d1b 0%, #332014 60%, #2b1a10 100%); color: #f4ece1; border-radius: 10px; padding: 18mm 16mm; }
+  .cover h1 { color: #fff; font-size: 31pt; margin: 6mm 0 4mm; }
+  .cover .sub { font-size: 13pt; color: #e6d0b8; max-width: 140mm; }
+  .cover .logo { width: 14mm; height: 14mm; border-radius: 9px; background: linear-gradient(135deg, #b27848, #865634); display: flex; align-items: center; justify-content: center; font: 700 15pt Georgia, serif; color: #fff; }
+  .cover .badge { display: inline-block; border: 1px solid #b27848; color: #e6d0b8; border-radius: 20px; padding: 1mm 3.5mm; font-size: 8.5pt; letter-spacing: .1em; text-transform: uppercase; }
+  .flow { display: flex; align-items: center; gap: 3mm; margin-top: 10mm; }
+  .flow div.n { flex: 1; background: rgba(255,255,255,.07); border: 1px solid rgba(178,120,72,.55); border-radius: 8px; padding: 3.5mm; font-size: 9.5pt; }
+  .flow div.n b { display: block; color: #fff; font-size: 11pt; margin-bottom: 1mm; }
+  .flow .arr { color: #b27848; font-size: 16pt; }
+  .meta { font-size: 9.5pt; color: #c9a27e; }
+  .toc { columns: 2; column-gap: 10mm; padding-left: 0; list-style: none; }
+  .toc li { padding: 1.6mm 0; border-bottom: 1px dotted #d9c3aa; break-inside: avoid; }
+  .toc b { color: #865634; margin-right: 2mm; }
+  .diagram { display: flex; align-items: stretch; gap: 2.5mm; margin: 3mm 0 4mm; break-inside: avoid; }
+  .diagram .n { flex: 1; border: 1.5px solid #b27848; border-radius: 7px; padding: 3mm; background: #faf5ee; font-size: 9.3pt; }
+  .diagram .n b { display: block; font-family: Georgia, serif; font-size: 11pt; color: #332014; margin-bottom: 1mm; }
+  .diagram .arr { align-self: center; color: #865634; font-size: 15pt; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<section class="cover">
+  <div>
+    <div class="logo">A</div>
+    <div style="margin-top:12mm"><span class="badge">Team deployment guide</span></div>
+    <h1>Deploying AI Architecture Advisor on Vercel and Render</h1>
+    <p class="sub">A step by step guide, from creating the GitHub repository to a live website that anyone can open. Written so that you can follow it on your own, one step at a time.</p>
+    <div class="flow">
+      <div class="n"><b>1. GitHub</b>Store the code and share it with the team</div><span class="arr">&#8594;</span>
+      <div class="n"><b>2. Render</b>Run the Python backend and the database</div><span class="arr">&#8594;</span>
+      <div class="n"><b>3. Vercel</b>Serve the website and connect it to the backend</div>
+    </div>
+  </div>
+  <div class="meta">Project: AI Architecture Advisor · Team FA23 BSE 049, 151<br />Time needed: about 45 to 60 minutes · Cost: free (all three services have free plans)</div>
+</section>
+
+<!-- CONTENTS -->
+<section class="part">
+  <h2>Contents</h2>
+  <ul class="toc">
+    <li><b>0</b>How the deployment works</li>
+    <li><b>1</b>What you need before starting</li>
+    <li><b>2</b>Install and set up Git</li>
+    <li><b>3</b>Create the GitHub repository</li>
+    <li><b>4</b>Upload the project to GitHub</li>
+    <li><b>5</b>Add your teammate to the repository</li>
+    <li><b>6</b>Deploy the backend on Render</li>
+    <li><b>7</b>Connect the website to the backend</li>
+    <li><b>8</b>Deploy the frontend on Vercel</li>
+    <li><b>9</b>Test the live website</li>
+    <li><b>10</b>Making changes later</li>
+    <li><b>11</b>Keeping accounts and data permanently</li>
+    <li><b>12</b>Troubleshooting</li>
+    <li><b>13</b>Final checklist</li>
+  </ul>
+
+  <h3>Placeholders used in this guide</h3>
+  <p>Wherever you see one of these words in capital letters, replace it with your own value.</p>
+  <table>
+    <tr><th style="width:38%">Placeholder</th><th>Replace with</th><th style="width:30%">Example</th></tr>
+    <tr><td><code>YOUR_GITHUB_USERNAME</code></td><td>Your GitHub username</td><td><code>ayesha-dev</code></td></tr>
+    <tr><td><code>architecture-advisor</code></td><td>The repository name (you can keep this one)</td><td><code>architecture-advisor</code></td></tr>
+    <tr><td><code>YOUR_RENDER_URL</code></td><td>The backend address Render gives you in Part 6</td><td><code>architecture-advisor-api.onrender.com</code></td></tr>
+    <tr><td><code>YOUR_VERCEL_URL</code></td><td>The website address Vercel gives you in Part 8</td><td><code>architecture-advisor.vercel.app</code></td></tr>
+  </table>
+
+  <div class="box info"><b class="t">How to read the commands</b>Grey boxes on a dark background are commands. Type or paste them into <span class="ui">PowerShell</span> (press the Windows key, type <i>PowerShell</i>, press Enter), one line at a time, then press Enter. Lines starting with <code>#</code> are comments, so you don't need to type them.</div>
+</section>
+
+<!-- PART 0 -->
+<section class="part">
+  <span class="part_tag">Part 0</span>
+  <h2>How the deployment works</h2>
+  <p class="lead">The project has two halves. They are hosted on two different services and work together as one website.</p>
+
+  <div class="diagram">
+    <div class="n"><b>Visitor's browser</b>Opens <code>YOUR_VERCEL_URL</code></div>
+    <span class="arr">&#8594;</span>
+    <div class="n"><b>Vercel (frontend)</b>Sends the pages from the <code>frontend</code> folder: <code>index.html</code>, <code>app.js</code>, <code>styles.css</code></div>
+    <span class="arr">&#8594;</span>
+    <div class="n"><b>Render (backend)</b>Runs <code>python app.py</code>: login, sign up, recommendations, the database</div>
+  </div>
+
+  <table>
+    <tr><th style="width:22%">Service</th><th>What it does for us</th><th style="width:28%">Which files it uses</th></tr>
+    <tr><td><b>GitHub</b></td><td>Stores the code online. Vercel and Render both read the code from here and redeploy automatically every time you push a change.</td><td>The whole project</td></tr>
+    <tr><td><b>Render</b></td><td>Runs the Python server. It answers every request that starts with <code>/api/</code>.</td><td><code>app.py</code>, <code>backend/</code>, <code>requirements.txt</code></td></tr>
+    <tr><td><b>Vercel</b></td><td>Serves the website pages quickly from servers around the world. Any <code>/api/</code> request is passed on to Render behind the scenes.</td><td><code>frontend/</code> and <code>frontend/vercel.json</code></td></tr>
+  </table>
+
+  <div class="box tip"><b class="t">Why Vercel passes <code>/api</code> requests to Render</b>The login cookie is set to work only on the site that created it (this is a security feature that blocks attacks from other websites). Because Vercel forwards <code>/api</code> to Render, the browser only ever talks to <code>YOUR_VERCEL_URL</code>. Login works, and no extra security settings are needed. This forwarding is already set up in the file <code>frontend/vercel.json</code>. In Part 7 you only need to type in your Render address.</div>
+
+  <h3>Files already prepared in the project for this</h3>
+  <table>
+    <tr><th style="width:32%">File</th><th>Purpose</th></tr>
+    <tr><td><code>frontend/vercel.json</code></td><td>Tells Vercel to forward <code>/api/...</code> to Render, to open <code>index.html</code> for page addresses such as <code>/login</code> or <code>/app/history</code>, and to add security headers.</td></tr>
+    <tr><td><code>requirements.txt</code></td><td>Tells Render this is a Python project. The app uses only built in Python, so there is nothing to install.</td></tr>
+    <tr><td><code>render.yaml</code></td><td>Optional. Lets Render create the backend in one click (see the tip in Part 6).</td></tr>
+    <tr><td><code>.gitignore</code></td><td>Stops private and temporary files (the local database, caches, <code>.env</code>) from being uploaded to GitHub.</td></tr>
+  </table>
+</section>
+
+<!-- PART 1 -->
+<section class="part">
+  <span class="part_tag">Part 1</span>
+  <h2>What you need before starting</h2>
+  <ul class="check">
+    <li>A Windows laptop with internet access (Mac also works; the commands are the same).</li>
+    <li>The project folder <b>AI Architecture Advisor</b>, received as a zip file. Right click the zip, choose <span class="ui">Extract All</span>, and put the folder somewhere simple, for example <code>D:\Architecture Advisor</code>.</li>
+    <li>A free <b>GitHub</b> account: sign up at <a href="https://github.com/signup">github.com/signup</a>.</li>
+    <li>A free <b>Render</b> account: sign up at <a href="https://render.com">render.com</a> and choose <span class="ui">Sign up with GitHub</span>.</li>
+    <li>A free <b>Vercel</b> account: sign up at <a href="https://vercel.com/signup">vercel.com/signup</a>, choose the <span class="ui">Hobby</span> plan, and pick <span class="ui">Continue with GitHub</span>.</li>
+    <li>Optional: an <b>OpenAI API key</b>. The website works fully without it. The key only adds AI written explanation text.</li>
+  </ul>
+
+  <div class="box tip"><b class="t">Use the same GitHub account everywhere</b>Signing up for Render and Vercel with GitHub means they can see your repositories straight away, and you never have to copy passwords between services.</div>
+
+  <div class="box warn"><b class="t">Check the folder before uploading</b>Open the project folder. If you see a folder called <code>data</code>, that is the local database with test accounts. It is excluded from uploads automatically by <code>.gitignore</code>, so you can leave it. Never put passwords or API keys inside any file in the project. They go into Render's settings in Part 6.</div>
+
+  <h3>Check that Python works (optional, to run the site on your laptop)</h3>
+  <pre>python --version
+<span class="c"># Should print Python 3.12 or newer. If not, install it from python.org (tick "Add python.exe to PATH").</span>
+cd "D:\Architecture Advisor"
+python app.py
+<span class="c"># Open http://127.0.0.1:8000 in your browser. Press Ctrl + C in PowerShell to stop it.</span></pre>
+</section>
+
+<!-- PART 2 -->
+<section class="part">
+  <span class="part_tag">Part 2</span>
+  <h2>Install and set up Git</h2>
+  <p class="lead">Git is the tool that uploads ("pushes") the project from your laptop to GitHub.</p>
+
+  <div class="step"><div class="num">1</div><div>Download Git for Windows from <a href="https://git-scm.com/download/win">git-scm.com/download/win</a> and run the installer. Keep every default option and click <span class="ui">Next</span> until it finishes.</div></div>
+  <div class="step"><div class="num">2</div><div>Close any open PowerShell window, open a new one, and check that Git is installed:
+  <pre>git --version
+<span class="c"># Example output: git version 2.47.1.windows.1</span></pre></div></div>
+  <div class="step"><div class="num">3</div><div>Tell Git your name and email. Use the <b>same email as your GitHub account</b>, so your work is linked to your profile. You only do this once per laptop.
+  <pre>git config --global user.name "Your Full Name"
+git config --global user.email "the.email.you.used.on.github@example.com"
+git config --global init.defaultBranch main</pre></div></div>
+
+  <div class="box info"><b class="t">Signing in to GitHub from Git</b>You don't need to create a password or token. The first time you push (Part 4), a GitHub sign in window opens automatically. Click <span class="ui">Sign in with your browser</span>, approve it, and Git remembers you after that.</div>
+</section>
+
+<!-- PART 3 -->
+<section class="part">
+  <span class="part_tag">Part 3</span>
+  <h2>Create the GitHub repository</h2>
+  <p class="lead">A repository ("repo") is the project's online folder on GitHub.</p>
+
+  <div class="step"><div class="num">1</div><div>Sign in at <a href="https://github.com">github.com</a>. Click the <span class="ui">+</span> button at the top right, then <span class="ui">New repository</span>.</div></div>
+  <div class="step"><div class="num">2</div><div>Fill in the form:
+    <table>
+      <tr><th style="width:36%">Field</th><th>What to enter</th></tr>
+      <tr><td>Repository name</td><td><code>architecture-advisor</code></td></tr>
+      <tr><td>Description</td><td>AI Architecture Advisor, evidence based software architecture recommendations</td></tr>
+      <tr><td>Public or Private</td><td><b>Private</b> is recommended for a university project. Vercel and Render both work with private repositories.</td></tr>
+      <tr><td>Add a README file</td><td><b>Leave unticked</b>. The project already has one.</td></tr>
+      <tr><td>Add .gitignore</td><td><b>None</b>. The project already has one.</td></tr>
+      <tr><td>Choose a license</td><td><b>None</b></td></tr>
+    </table></div></div>
+  <div class="step"><div class="num">3</div><div>Click <span class="ui">Create repository</span>. GitHub shows a page with setup instructions. Keep this page open, because you need its address in the next part. It looks like:
+  <pre>https://github.com/YOUR_GITHUB_USERNAME/architecture-advisor.git</pre></div></div>
+
+  <div class="box warn"><b class="t">The repository must be empty</b>If you ticked "Add a README" by mistake, the first push in Part 4 is refused. The easiest fix is to delete the repository (<span class="ui">Settings</span>, scroll to the bottom, <span class="ui">Delete this repository</span>) and create it again with the boxes unticked.</div>
+</section>
+
+<!-- PART 4 -->
+<section class="part">
+  <span class="part_tag">Part 4</span>
+  <h2>Upload the project to GitHub</h2>
+  <p class="lead">Run these commands in PowerShell, one at a time. Change the folder path if you extracted the project somewhere else.</p>
+
+  <div class="step"><div class="num">1</div><div>Go into the project folder and turn it into a Git project:
+  <pre>cd "D:\Architecture Advisor"
+git init</pre></div></div>
+  <div class="step"><div class="num">2</div><div>Mark all files to be saved, then check the list before saving:
+  <pre>git add .
+git status</pre>
+  You should see <code>app.py</code>, <code>backend/</code>, <code>frontend/</code>, <code>docs/</code>, <code>tests/</code> and so on. You should <b>not</b> see <code>data/</code>, <code>__pycache__/</code> or <code>.ruff_cache/</code>. If you see them, stop and check that <code>.gitignore</code> is in the folder.</div></div>
+  <div class="step"><div class="num">3</div><div>Save this version (a "commit"):
+  <pre>git commit -m "Initial commit: AI Architecture Advisor website and CI/CD"</pre></div></div>
+  <div class="step"><div class="num">4</div><div>Connect the folder to your GitHub repository and upload it:
+  <pre>git branch -M main
+git remote add origin https://github.com/YOUR_GITHUB_USERNAME/architecture-advisor.git
+git push -u origin main</pre>
+  A sign in window may open; approve it in your browser. When the push finishes, refresh the GitHub page and all the project files appear.</div></div>
+
+  <div class="box info"><b class="t">The "Actions" tab on GitHub</b>The project includes an automatic CI/CD pipeline (<code>.github/workflows/ci-cd.yml</code>). After the push, GitHub runs it: AI change risk analysis, lint, all 24 tests, and a Docker build. You can watch it under the <span class="ui">Actions</span> tab. The AWS production stage is switched off on purpose, because this guide deploys to Render and Vercel. A green tick means everything passed.</div>
+
+  <div class="box warn"><b class="t">Common error: "remote origin already exists"</b>Run <code>git remote set-url origin https://github.com/YOUR_GITHUB_USERNAME/architecture-advisor.git</code> and then <code>git push -u origin main</code> again.</div>
+</section>
+
+<!-- PART 5 -->
+<section class="part">
+  <span class="part_tag">Part 5</span>
+  <h2>Add your teammate to the repository</h2>
+  <p class="lead">This lets the other team member see the code, push changes and see deployments.</p>
+
+  <div class="step"><div class="num">1</div><div>Open the repository on GitHub and click <span class="ui">Settings</span> (the gear tab at the top of the repo).</div></div>
+  <div class="step"><div class="num">2</div><div>In the left menu click <span class="ui">Collaborators</span> (GitHub may ask for your password again). Then click <span class="ui">Add people</span>.</div></div>
+  <div class="step"><div class="num">3</div><div>Type your teammate's GitHub username or email, select them, and click <span class="ui">Add to repository</span>.</div></div>
+  <div class="step"><div class="num">4</div><div>Your teammate receives an email invitation and must click <span class="ui">Accept invitation</span>. Until then they can't see a private repository.</div></div>
+
+  <h3>How your teammate gets a copy on their laptop</h3>
+  <pre>cd D:\
+git clone https://github.com/YOUR_GITHUB_USERNAME/architecture-advisor.git
+cd architecture-advisor
+python app.py</pre>
+
+  <h3>Optional: share the hosting dashboards too</h3>
+  <p>On the free plans, Vercel and Render projects belong to one person. Your teammate doesn't need access to them: every push to GitHub redeploys automatically, whoever pushes it. If you want both of you to see the dashboards, Render lets you invite members under <span class="ui">Workspace Settings</span>, <span class="ui">Members</span>. On Vercel, adding team members needs the paid Pro plan.</p>
+</section>
+
+<!-- PART 6 -->
+<section class="part">
+  <span class="part_tag">Part 6</span>
+  <h2>Deploy the backend on Render</h2>
+  <p class="lead">Do the backend first, because the frontend needs the backend's address.</p>
+
+  <div class="step"><div class="num">1</div><div>Sign in at <a href="https://dashboard.render.com">dashboard.render.com</a>. Click <span class="ui">+ New</span> (top right), then <span class="ui">Web Service</span>.</div></div>
+  <div class="step"><div class="num">2</div><div>Under <span class="ui">Git Provider</span> choose <span class="ui">GitHub</span>. If <code>architecture-advisor</code> isn't listed, click <span class="ui">Configure GitHub</span> (or <span class="ui">Configure account</span>), allow Render to access that repository, and come back. Select the repository and click <span class="ui">Connect</span>.</div></div>
+  <div class="step"><div class="num">3</div><div>Fill in the settings exactly like this:
+    <table>
+      <tr><th style="width:34%">Setting</th><th>Value</th></tr>
+      <tr><td>Name</td><td><code>architecture-advisor-api</code> (this becomes part of the address)</td></tr>
+      <tr><td>Language / Runtime</td><td><b>Python 3</b></td></tr>
+      <tr><td>Branch</td><td><code>main</code></td></tr>
+      <tr><td>Region</td><td>Any. <b>Singapore</b> or <b>Frankfurt</b> is closest to Pakistan.</td></tr>
+      <tr><td>Root Directory</td><td><b>Leave empty</b></td></tr>
+      <tr><td>Build Command</td><td><code>pip install -r requirements.txt</code></td></tr>
+      <tr><td>Start Command</td><td><code>python app.py</code></td></tr>
+      <tr><td>Instance Type</td><td><b>Free</b></td></tr>
+    </table></div></div>
+  <div class="step"><div class="num">4</div><div>Scroll to <span class="ui">Environment Variables</span> and add these. For each one, click <span class="ui">Add Environment Variable</span>, then type the name on the left and the value on the right:
+    <table>
+      <tr><th style="width:34%">Name</th><th style="width:26%">Value</th><th>Why</th></tr>
+      <tr><td><code>PYTHON_VERSION</code></td><td><code>3.12.10</code></td><td>Uses the same Python version the project was tested on</td></tr>
+      <tr><td><code>ADVISOR_SECURE_COOKIES</code></td><td><code>1</code></td><td>Login cookies are only sent over HTTPS</td></tr>
+      <tr><td><code>DEPLOY_ENV</code></td><td><code>production</code></td><td>Shown on the Platform page and in the health check</td></tr>
+      <tr><td><code>OPENAI_API_KEY</code></td><td>your key (optional)</td><td>Only if you have one. Skip it otherwise.</td></tr>
+    </table>
+    You don't need to set a port. Render provides one automatically, and the app reads it.</div></div>
+  <div class="step"><div class="num">5</div><div>Open <span class="ui">Advanced</span> and set <span class="ui">Health Check Path</span> to <code>/api/health</code>. Leave <span class="ui">Auto-Deploy</span> set to <b>On Commit</b> (Yes).</div></div>
+  <div class="step"><div class="num">6</div><div>Click <span class="ui">Deploy Web Service</span>. A log appears. The first deploy takes about 2 to 4 minutes. It is finished when the log shows <code>Your service is live</code> and the status at the top turns green.</div></div>
+  <div class="step"><div class="num">7</div><div>Copy the address shown under the service name at the top left, for example <code>https://architecture-advisor-api.onrender.com</code>. This is <b>YOUR_RENDER_URL</b>. Open it in a browser with <code>/api/health</code> added at the end:
+  <pre>https://YOUR_RENDER_URL/api/health</pre>
+  You should see text starting with <code>{"status": "healthy"</code>. The backend is working.</div></div>
+
+  <div class="box tip"><b class="t">Shortcut: one click setup with the Blueprint</b>Instead of steps 1 to 5 you can click <span class="ui">+ New</span>, then <span class="ui">Blueprint</span>, and select the repository. Render reads <code>render.yaml</code> and fills in all the settings above. It only asks for <code>OPENAI_API_KEY</code>, which you can leave blank.</div>
+
+  <div class="box warn"><b class="t">Two things to know about Render's free plan</b>
+  <ul style="margin:1mm 0 0">
+    <li><b>It sleeps when idle.</b> After about 15 minutes without visitors the backend goes to sleep, and the next visit takes up to a minute to wake it. Before a demo or a viva, open <code>https://YOUR_RENDER_URL/api/health</code> once to wake it up.</li>
+    <li><b>Data is not permanent.</b> The free plan has no permanent disk, so accounts and saved evaluations are erased whenever the service restarts or redeploys. That's fine for demos. To keep data permanently, see Part 11.</li>
+  </ul></div>
+</section>
+
+<!-- PART 7 -->
+<section class="part">
+  <span class="part_tag">Part 7</span>
+  <h2>Connect the website to the backend</h2>
+  <p class="lead">Tell Vercel where the backend lives. This is the only file you need to edit.</p>
+
+  <div class="step"><div class="num">1</div><div>Open the file <code>frontend\vercel.json</code> in Notepad or VS Code. Near the top you'll find two lines that contain <code>REPLACE_WITH_YOUR_RENDER_URL</code>:
+  <pre>{ "source": "/api/:path*", "destination": "https://REPLACE_WITH_YOUR_RENDER_URL.onrender.com/api/:path*" },
+{ "source": "/metrics", "destination": "https://REPLACE_WITH_YOUR_RENDER_URL.onrender.com/metrics" },</pre></div></div>
+  <div class="step"><div class="num">2</div><div>Replace <code>REPLACE_WITH_YOUR_RENDER_URL.onrender.com</code> in <b>both</b> lines with your Render address from Part 6, without <code>https://</code> twice and without a slash at the end. Example result:
+  <pre>{ "source": "/api/:path*", "destination": "https://architecture-advisor-api.onrender.com/api/:path*" },
+{ "source": "/metrics", "destination": "https://architecture-advisor-api.onrender.com/metrics" },</pre>
+  Don't change anything else in the file, and keep every comma and quote mark. Save the file.</div></div>
+  <div class="step"><div class="num">3</div><div>Upload the change to GitHub:
+  <pre>cd "D:\Architecture Advisor"
+git add frontend/vercel.json
+git commit -m "Point Vercel to the Render backend"
+git push</pre></div></div>
+
+  <div class="box info"><b class="t">What the rest of vercel.json does</b>The third rule sends page addresses such as <code>/login</code>, <code>/styles</code> or <code>/app/history</code> to <code>index.html</code>, so they work when someone refreshes the page or opens a bookmark. The <code>headers</code> section adds the same security protections the Python server uses.</div>
+</section>
+
+<!-- PART 8 -->
+<section class="part">
+  <span class="part_tag">Part 8</span>
+  <h2>Deploy the frontend on Vercel</h2>
+
+  <div class="step"><div class="num">1</div><div>Sign in at <a href="https://vercel.com">vercel.com</a>. On the dashboard click <span class="ui">Add New...</span>, then <span class="ui">Project</span>.</div></div>
+  <div class="step"><div class="num">2</div><div>Under <span class="ui">Import Git Repository</span>, find <code>architecture-advisor</code> and click <span class="ui">Import</span>. If it isn't listed, click <span class="ui">Adjust GitHub App Permissions</span> (or <span class="ui">Install</span>), give Vercel access to the repository, and come back.</div></div>
+  <div class="step"><div class="num">3</div><div>On the <span class="ui">Configure Project</span> screen:
+    <table>
+      <tr><th style="width:36%">Setting</th><th>Value</th></tr>
+      <tr><td>Project Name</td><td><code>architecture-advisor</code></td></tr>
+      <tr><td>Framework Preset</td><td><b>Other</b></td></tr>
+      <tr><td>Root Directory</td><td>Click <span class="ui">Edit</span>, choose the <b>frontend</b> folder, click <span class="ui">Continue</span>. <b>This is the most important setting.</b></td></tr>
+      <tr><td>Build and Output Settings</td><td>Leave everything empty or at the defaults. There is nothing to build.</td></tr>
+      <tr><td>Environment Variables</td><td>None needed</td></tr>
+    </table></div></div>
+  <div class="step"><div class="num">4</div><div>Click <span class="ui">Deploy</span>. It takes less than a minute. When you see the congratulations screen, click <span class="ui">Continue to Dashboard</span>.</div></div>
+  <div class="step"><div class="num">5</div><div>Under <span class="ui">Domains</span> you'll see your website address, for example <code>https://architecture-advisor.vercel.app</code>. This is <b>YOUR_VERCEL_URL</b>, the link you share with teachers and classmates.</div></div>
+
+  <div class="box tip"><b class="t">Optional: a nicer address</b>In the Vercel project go to <span class="ui">Settings</span>, then <span class="ui">Domains</span>. You can change the <code>.vercel.app</code> name (if the name is free), or connect a domain you own.</div>
+
+  <div class="box warn"><b class="t">Always share the Vercel address</b>The Render address also shows the website, because the Python server can serve pages too. But use <b>YOUR_VERCEL_URL</b> as the official link. The Render address is only for the health check.</div>
+</section>
+
+<!-- PART 9 -->
+<section class="part">
+  <span class="part_tag">Part 9</span>
+  <h2>Test the live website</h2>
+  <p class="lead">Open <b>YOUR_VERCEL_URL</b> and go through this list. If the first page loads slowly, the free backend is waking up. Wait a minute and refresh.</p>
+
+  <table>
+    <tr><th style="width:6%">#</th><th style="width:44%">What to do</th><th>What you should see</th></tr>
+    <tr><td>1</td><td>Open <code>https://YOUR_VERCEL_URL</code></td><td>The home page with the brown hero section and "Choose the right software architecture with evidence"</td></tr>
+    <tr><td>2</td><td>Scroll to <b>Live demo</b> and click a scenario</td><td>A ranked result with a percentage, for example Modular Monolith 86%. This proves Vercel reaches Render.</td></tr>
+    <tr><td>3</td><td>Click <b>Styles</b> in the top menu, then any card</td><td>The styles library and a detail window with ratings and sources</td></tr>
+    <tr><td>4</td><td>Click <b>Platform</b></td><td>Version, uptime, latency and the latest pipeline run, with environment <b>production</b></td></tr>
+    <tr><td>5</td><td>Click <b>Get started free</b> and create an account</td><td>You land in the studio at <code>/app</code> with your name in the top right corner</td></tr>
+    <tr><td>6</td><td>Run a recommendation in the studio</td><td>Results with the top style, alternatives and a diagram</td></tr>
+    <tr><td>7</td><td>Press <b>F5</b> to refresh the page</td><td>You stay logged in and on the same page</td></tr>
+    <tr><td>8</td><td>Open <b>History</b>, then <b>Log out</b></td><td>Your evaluation is listed. Logging out returns you to the home page.</td></tr>
+    <tr><td>9</td><td>Open <code>https://YOUR_VERCEL_URL/app</code> while logged out</td><td>You are sent to the login page</td></tr>
+    <tr><td>10</td><td>Open the site on your phone</td><td>The layout fits the screen and the menu button opens the navigation</td></tr>
+  </table>
+
+  <div class="box tip"><b class="t">All ten passed?</b>The deployment is complete. Send the Vercel link to your team.</div>
+</section>
+
+<!-- PART 10 -->
+<section class="part">
+  <span class="part_tag">Part 10</span>
+  <h2>Making changes later</h2>
+  <p class="lead">You never need to redeploy by hand. Push to GitHub and both services update automatically.</p>
+
+  <h3>The daily workflow (for both team members)</h3>
+  <pre><span class="c"># 1. Get your teammate's latest changes first</span>
+git pull
+
+<span class="c"># 2. Edit files, then check everything still works</span>
+python -m unittest discover -s tests
+
+<span class="c"># 3. Save and upload</span>
+git add .
+git commit -m "Describe what you changed"
+git push</pre>
+
+  <table>
+    <tr><th style="width:30%">After a push</th><th>What happens automatically</th></tr>
+    <tr><td>GitHub Actions</td><td>Runs the AI CI/CD pipeline: risk scoring, lint, tests and build. A green tick means it passed.</td></tr>
+    <tr><td>Render</td><td>Rebuilds and restarts the backend in 2 to 4 minutes. It keeps the old version running until the new one passes the <code>/api/health</code> check.</td></tr>
+    <tr><td>Vercel</td><td>Publishes the new pages in under a minute.</td></tr>
+  </table>
+
+  <div class="box info"><b class="t">Rolling back a bad change</b>
+  <b>Vercel:</b> open <span class="ui">Deployments</span>, find the last working one, click the <span class="ui">...</span> menu and choose <span class="ui">Promote to Production</span> (or <span class="ui">Instant Rollback</span>).<br />
+  <b>Render:</b> open the service, go to <span class="ui">Events</span>, find an earlier deploy and click <span class="ui">Rollback</span>.<br />
+  Then fix the problem in the code and push again.</div>
+
+  <div class="box warn"><b class="t">Avoid editing the same file at the same time</b>If you both change the same lines, <code>git pull</code> reports a "merge conflict". Agree who works on which part, and always run <code>git pull</code> before you start working.</div>
+</section>
+
+<!-- PART 11 -->
+<section class="part">
+  <span class="part_tag">Part 11</span>
+  <h2>Keeping accounts and data permanently</h2>
+  <p class="lead">Only needed if accounts must survive restarts, for example a site that is used for weeks. For a demo or viva, the free plan is enough.</p>
+
+  <p>The app stores everything in one SQLite database file. On Render's free plan that file is erased on every restart. To keep it, give the service a permanent disk. This needs Render's paid <b>Starter</b> plan (a few US dollars a month; check Render's pricing page for the current price).</p>
+
+  <div class="step"><div class="num">1</div><div>In the Render service open <span class="ui">Settings</span>, find <span class="ui">Instance Type</span> and change it to <b>Starter</b>.</div></div>
+  <div class="step"><div class="num">2</div><div>Open <span class="ui">Disks</span> (or <span class="ui">Advanced</span>, then <span class="ui">Add Disk</span>) and create a disk with name <code>advisor-data</code>, mount path <code>/var/data</code>, size <code>1 GB</code>.</div></div>
+  <div class="step"><div class="num">3</div><div>In <span class="ui">Environment</span> add the variable <code>ADVISOR_DATA_DIR</code> with value <code>/var/data</code>, and save. Render redeploys, and from then on the database lives on the permanent disk.</div></div>
+
+  <div class="box info"><b class="t">Why not store the database on Vercel?</b>Vercel only serves files and doesn't keep a running server, so it can't hold the SQLite database. That is why the backend and its data live on Render.</div>
+</section>
+
+<!-- PART 12 -->
+<section class="part">
+  <span class="part_tag">Part 12</span>
+  <h2>Troubleshooting</h2>
+  <table>
+    <tr><th style="width:33%">Problem</th><th style="width:33%">Likely cause</th><th>Fix</th></tr>
+    <tr><td><code>git</code> is not recognized</td><td>Git isn't installed, or PowerShell was open during the install</td><td>Install Git (Part 2), close PowerShell and open a new window</td></tr>
+    <tr><td>Push rejected: "fetch first" or "non fast forward"</td><td>The GitHub repo was created with a README, or your teammate pushed first</td><td>Run <code>git pull --rebase origin main</code>, then <code>git push</code></td></tr>
+    <tr><td>Render deploy fails with "Exited with status 1"</td><td>Wrong start command or Python version</td><td>Check Start Command is <code>python app.py</code> and <code>PYTHON_VERSION</code> is <code>3.12.10</code>. Read the red lines in the <span class="ui">Logs</span> tab.</td></tr>
+    <tr><td>Render says "No open ports detected"</td><td>Old copy of the project</td><td>Make sure <code>backend/config.py</code> contains the line that reads <code>PORT</code>, and push again</td></tr>
+    <tr><td>Vercel shows "404: NOT_FOUND" on the home page</td><td>Root Directory isn't <code>frontend</code></td><td>Vercel project, <span class="ui">Settings</span>, <span class="ui">Build and Deployment</span>, set Root Directory to <code>frontend</code>, then redeploy</td></tr>
+    <tr><td>Home page loads but the live demo, login or sign up shows an error</td><td>Wrong Render address in <code>vercel.json</code>, or Render is asleep</td><td>Open <code>https://YOUR_RENDER_URL/api/health</code>. If that works, check both addresses in <code>frontend/vercel.json</code> (Part 7), push, and wait for Vercel to redeploy.</td></tr>
+    <tr><td>First visit of the day is very slow or times out</td><td>Free Render service waking up</td><td>Wait one minute and refresh. Before a demo, open the health address first.</td></tr>
+    <tr><td>Log in works, but after a refresh you are logged out</td><td>You are using the Render address instead of the Vercel one, or cookies are blocked</td><td>Use <code>YOUR_VERCEL_URL</code>, and allow cookies for the site</td></tr>
+    <tr><td>Accounts disappeared</td><td>Render's free plan restarted and erased the database</td><td>Expected on the free plan. Sign up again, or add a disk (Part 11).</td></tr>
+    <tr><td>Refreshing <code>/login</code> or <code>/app</code> gives a 404</td><td>The page rule in <code>vercel.json</code> was changed or deleted</td><td>Restore the original file from GitHub and only edit the two Render addresses</td></tr>
+    <tr><td>GitHub Actions shows a red cross</td><td>A test or lint check failed</td><td>Open <span class="ui">Actions</span>, click the failed run and read the red step. Run <code>python -m unittest discover -s tests</code> on your laptop to see the same error.</td></tr>
+  </table>
+
+
+</section>
+
+<!-- PART 13 -->
+<section class="part">
+  <span class="part_tag">Part 13</span>
+  <h2>Final checklist</h2>
+  <div class="box warn"><b class="t">Never upload secrets</b>Don't put API keys or passwords in any file that goes to GitHub, even in a private repository. Keys belong only in Render's <span class="ui">Environment</span> settings. If a key was ever pushed by mistake, delete it at the provider (for example the OpenAI dashboard) and create a new one.</div>
+  <ul class="check">
+    <li>Git installed and configured with my name and GitHub email</li>
+    <li>GitHub repository <code>architecture-advisor</code> created (empty, private)</li>
+    <li>Project pushed to GitHub. <code>data/</code> was not uploaded.</li>
+    <li>Teammate invited as a collaborator and invitation accepted</li>
+    <li>GitHub Actions run finished with a green tick</li>
+    <li>Render web service created: Python 3, <code>python app.py</code>, Free plan</li>
+    <li>Environment variables set: <code>PYTHON_VERSION</code>, <code>ADVISOR_SECURE_COOKIES</code>, <code>DEPLOY_ENV</code></li>
+    <li><code>https://YOUR_RENDER_URL/api/health</code> shows "healthy"</li>
+    <li>Both Render addresses updated in <code>frontend/vercel.json</code> and pushed</li>
+    <li>Vercel project created with Root Directory <code>frontend</code> and Framework <b>Other</b></li>
+    <li>All 10 tests in Part 9 passed on the live site</li>
+    <li>Vercel link shared with the team</li>
+  </ul>
+
+  <h3>Useful links</h3>
+  <table>
+    <tr><th style="width:30%">What</th><th>Where</th></tr>
+    <tr><td>Your code</td><td><code>https://github.com/YOUR_GITHUB_USERNAME/architecture-advisor</code></td></tr>
+    <tr><td>Backend dashboard</td><td><a href="https://dashboard.render.com">dashboard.render.com</a></td></tr>
+    <tr><td>Frontend dashboard</td><td><a href="https://vercel.com/dashboard">vercel.com/dashboard</a></td></tr>
+    <tr><td>Render documentation</td><td><a href="https://render.com/docs/deploy-python">render.com/docs</a></td></tr>
+    <tr><td>Vercel rewrites documentation</td><td><a href="https://vercel.com/docs/rewrites">vercel.com/docs/rewrites</a></td></tr>
+    <tr><td>Project report</td><td><code>docs/AI_CICD_Automation_Report.docx</code> in the repository</td></tr>
+  </table>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+{
+  "available": true,
+  "version": "1.0.65410",
+  "status": "passed",
+  "outcome": "passed",
+  "startedAt": "2026/12/19 12:30:10",
+  "finishedAt": "2026/12/19 12:30:22",
+  "durationSec": 12.0,
+  "stages": [
+    {
+      "name": "Change risk analysis",
+      "ai": true,
+      "status": "passed",
+      "durationSec": 0.6,
+      "summary": "Risk 100% (high) across 34 files; full suite."
+    },
+    {
+      "name": "Lint and static security",
+      "ai": false,
+      "status": "passed",
+      "durationSec": 0.04,
+      "summary": "Ruff lint and security rules passed."
+    },
+    {
+      "name": "Unit and integration tests",
+      "ai": false,
+      "status": "passed",
+      "durationSec": 6.49,
+      "summary": "22 tests passed in 2 selected modules."
+    },
+    {
+      "name": "AI code review",
+      "ai": true,
+      "status": "passed",
+      "durationSec": 0.32,
+      "summary": "static analyzer: 0 critical, 0 major, 0 minor findings."
+    },
+    {
+      "name": "Build release artifact",
+      "ai": false,
+      "status": "passed",
+      "durationSec": 0.02,
+      "summary": "Docker not available locally, built release bundle advisor_1.0.65410.zip (66 KB). CI builds the container image."
+    },
+    {
+      "name": "Deploy to staging",
+      "ai": false,
+      "status": "passed",
+      "durationSec": 1.52,
+      "summary": "Staging instance v1.0.65410 started on port 8100 with an isolated database."
+    },
+    {
+      "name": "Smoke test",
+      "ai": false,
+      "status": "passed",
+      "durationSec": 0.67,
+      "summary": "8 of 8 end to end user journey checks passed."
+    },
+    {
+      "name": "AI canary analysis",
+      "ai": true,
+      "status": "passed",
+      "durationSec": 2.16,
+      "summary": "Verdict PROMOTE (compared with baseline); p50 15.58 ms, p95 16.7 ms, errors 0."
+    },
+    {
+      "name": "Promote to production",
+      "ai": false,
+      "status": "passed",
+      "durationSec": 0.1,
+      "summary": "v1.0.65410 promoted; canary baseline updated."
+    },
+    {
+      "name": "AI infra optimizer",
+      "ai": true,
+      "status": "passed",
+      "durationSec": 0.16,
+      "summary": "Forecast peak 121.6 rpm; recommend 2 x t3.micro at 15.18 USD per month."
+    }
+  ],
+  "insights": [
+    {
+      "level": "bad",
+      "title": "Change risk 100%",
+      "detail": "Logistic model trained on 120 past builds (75% accuracy). Strongest drivers: docs_only, lines_k, n_files."
+    },
+    {
+      "level": "good",
+      "title": "Code review",
+      "detail": "static analyzer reviewed 25 files and found 0 critical, 0 major and 0 minor issues."
+    },
+    {
+      "level": "good",
+      "title": "Canary verdict PROMOTE",
+      "detail": "SLO p95 latency ok; SLO error rate ok; EWMA latency spikes ok; Latency regression vs baseline (Mann Whitney U) ok; Error rate vs baseline (z test) ok."
+    },
+    {
+      "level": "warn",
+      "title": "Right sizing",
+      "detail": "Holt Winters forecast (RMSE 6.03 rpm) suggests 2 x t3.micro with autoscaling 2 to 3, saving 45.56 USD per month versus the current fleet."
+    }
+  ]
+}

@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Architecture Advisor</title>
+  <meta name="description" content="Grounded, cited software architecture recommendations." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Crect width=%2224%22 height=%2224%22 rx=%226%22 fill=%22%23865634%22/%3E%3Cpath d=%22M12 4 4 8l8 4 8-4z%22 fill=%22%23fffaf4%22/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="studio_body">
+  <div class="ambient_glow" aria-hidden="true"></div>
+
+  <!-- BOOT SPLASH (shown while the session is checked) -->
+  <div id="bootSplash" class="boot_splash" aria-live="polite">
+    <div class="brand_mark brand_mark_lg" aria-hidden="true">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+    </div>
+    <div class="spinner" aria-hidden="true"></div>
+  </div>
+
+  <!-- PUBLIC WEBSITE -->
+  <div id="siteShell" class="site_shell hidden">
+    <header class="site_nav" id="siteNav">
+      <div class="site_nav_inner">
+        <a href="/" class="brand site_brand" aria-label="AI Architecture Advisor home">
+          <span class="brand_mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+          </span>
+          <span class="site_brand_text">Architecture<em>Advisor</em></span>
+        </a>
+        <nav class="site_links" id="siteLinks" aria-label="Main">
+          <a href="/#features">Features</a>
+          <a href="/#process">How it works</a>
+          <a href="/styles">Styles</a>
+          <a href="/platform">Platform</a>
+          <a href="/#faq">FAQ</a>
+        </nav>
+        <div class="site_nav_actions" id="siteNavActions">
+          <a href="/login" class="nav_ghost">Log in</a>
+          <a href="/signup" class="btn_primary nav_cta">Get started free</a>
+        </div>
+        <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+      <div class="mobile_menu hidden" id="mobileMenu">
+        <a href="/#features">Features</a>
+        <a href="/#process">How it works</a>
+        <a href="/styles">Styles</a>
+        <a href="/platform">Platform</a>
+        <a href="/#faq">FAQ</a>
+        <div class="mobile_menu_actions" id="mobileMenuActions">
+          <a href="/login" class="btn_secondary">Log in</a>
+          <a href="/signup" class="btn_primary">Get started free</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- PAGE: HOME -->
+    <main class="site_page" data-page="home">
+      <section class="hero">
+        <div class="hero_inner">
+          <div class="hero_copy reveal">
+            <a href="/platform" class="hero_badge"><span class="badge_dot"></span>New: AI driven CI/CD pipeline <span aria-hidden="true">&#8594;</span></a>
+            <h1 class="hero_title">Choose the right software architecture <span class="text_accent">with evidence</span>, not hype.</h1>
+            <p class="hero_lede">Describe your system and team. Get a ranked, cited recommendation with curated tech stacks, tradeoffs and a component diagram in under a second.</p>
+            <div class="hero_ctas">
+              <a href="/signup" class="btn_primary btn_lg">Start designing free <span aria-hidden="true">&#8594;</span></a>
+              <a href="/#demo" class="btn_secondary btn_lg"><span class="play_icon" aria-hidden="true">&#9654;</span> Try the live demo</a>
+            </div>
+            <ul class="hero_trust">
+              <li><span aria-hidden="true">&#10003;</span> No credit card</li>
+              <li><span aria-hidden="true">&#10003;</span> Every answer cited</li>
+              <li><span aria-hidden="true">&#10003;</span> Private by default</li>
+            </ul>
+          </div>
+
+          <div class="hero_visual reveal" aria-hidden="true">
+            <div class="mock_window">
+              <div class="mock_bar"><i></i><i></i><i></i><span>advisor / studio</span></div>
+              <div class="mock_body">
+                <div class="mock_top">
+                  <div>
+                    <span class="mock_rank">Rank 1 · Recommended</span>
+                    <strong class="mock_title">Modular Monolith</strong>
+                    <span class="mock_sub">Structured Single Deployable</span>
+                  </div>
+                  <div class="mock_ring">
+                    <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="#e9dccb" stroke-width="6"></circle><circle class="ring_anim" cx="32" cy="32" r="26" fill="none" stroke="#865634" stroke-width="6" stroke-linecap="round" stroke-dasharray="163.4" stroke-dashoffset="16" transform="rotate(270 32 32)"></circle></svg>
+                    <b>90%</b>
+                  </div>
+                </div>
+                <div class="mock_chips"><span>Small team fit</span><span>Low budget</span><span>Strong consistency</span></div>
+                <div class="mock_bars">
+                  <div><span>Layered</span><i style="--w:70%"></i><em>70%</em></div>
+                  <div><span>Jamstack</span><i style="--w:69%"></i><em>69%</em></div>
+                  <div><span>Hexagonal</span><i style="--w:61%"></i><em>61%</em></div>
+                </div>
+                <div class="mock_stack">
+                  <span>React</span><span>FastAPI</span><span>PostgreSQL</span><span>Docker</span>
+                </div>
+              </div>
+            </div>
+            <div class="float_card float_a"><strong>&lt;1 ms</strong><span>KB grounding</span></div>
+            <div class="float_card float_b"><span class="fc_dot"></span><span>Canary verdict <b>PROMOTE</b></span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sources_strip">
+        <p>Grounded in the published work of</p>
+        <div class="sources_row">
+          <span>Sam Newman</span><span>Martin Fowler</span><span>Mark Richards</span><span>Neal Ford</span><span>Alistair Cockburn</span><span>Len Bass</span>
+        </div>
+      </section>
+
+      <section class="stats_band">
+        <div class="stat_item"><strong>10</strong><span>curated architecture styles</span></div>
+        <div class="stat_item"><strong>8</strong><span>quality attributes weighed</span></div>
+        <div class="stat_item"><strong>&lt;1 ms</strong><span>knowledge base lookup</span></div>
+        <div class="stat_item"><strong>100%</strong><span>recommendations cited</span></div>
+      </section>
+
+      <!-- LIVE DEMO -->
+      <section class="site_section" id="demo">
+        <div class="section_head reveal">
+          <span class="eyebrow_tag">Live demo</span>
+          <h2>See the engine think. No account needed.</h2>
+          <p>Pick a real world scenario and watch the advisor rank all ten styles against its team, budget and traffic.</p>
+        </div>
+        <div class="demo_panel reveal">
+          <div class="demo_scenarios" id="demoScenarios" role="tablist" aria-label="Demo scenarios"></div>
+          <div class="demo_result" id="demoResult">
+            <div class="demo_placeholder">Choose a scenario to run the engine.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURES -->
+      <section class="site_section" id="features">
+        <div class="section_head reveal">
+          <span class="eyebrow_tag">Features</span>
+          <h2>Everything an architecture decision needs</h2>
+          <p>From the first requirement to a report you can hand to your team lead.</p>
+        </div>
+        <div class="feature_grid">
+          <article class="feature_card reveal">
+            <span class="feature_ico"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h10M4 19h7"/></svg></span>
+            <h3>Guided system blueprint</h3>
+            <p>Structured inputs for domain, functional needs, constraints and eight quality priorities, validated before analysis.</p>
+          </article>
+          <article class="feature_card reveal">
+            <span class="feature_ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9c-4.5-1-8-4-8-9V7z"/></svg></span>
+            <h3>Anti hype guardrails</h3>
+            <p>Team size, budget and experience checks stop a two person startup from being told to run fifty microservices.</p>
+          </article>
+          <article class="feature_card reveal">
+            <span class="feature_ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg></span>
+            <h3>Side by side tradeoffs</h3>
+            <p>A uniform matrix compares the top candidates on cost, complexity, scalability and operational burden.</p>
+          </article>
+          <article class="feature_card reveal">
+            <span class="feature_ico"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2M20 4v5h-5M4 20v-5h5"/></svg></span>
+            <h3>What if refinement</h3>
+            <p>Ask "why not microservices?" or say your team grew to thirty. The ranking updates and explains what changed.</p>
+          </article>
+          <article class="feature_card reveal">
+            <span class="feature_ico"><svg viewBox="0 0 24 24"><path d="M6 3h9l5 5v13H6z"/><path d="M14 3v6h6M9 14h8M9 18h5"/></svg></span>
+            <h3>Cited, exportable reports</h3>
+            <p>Download Markdown or PDF reports with inputs, citations, curated stacks and the full comparison.</p>
+          </article>
+          <article class="feature_card reveal">
+            <span class="feature_ico"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+            <h3>Private workspace</h3>
+            <p>Every evaluation is saved to your account only. Sensitive text is detected and masked automatically.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- PROCESS -->
+      <section class="site_section process_section" id="process">
+        <div class="section_head reveal">
+          <span class="eyebrow_tag">How it works</span>
+          <h2>Four steps from idea to architecture</h2>
+        </div>
+        <ol class="process_steps">
+          <li class="reveal"><span class="step_badge">1</span><h3>Describe</h3><p>Tell us what the system does, who builds it, and what matters most.</p></li>
+          <li class="reveal"><span class="step_badge">2</span><h3>Ground</h3><p>Your priorities are scored against ten literature backed styles in under a millisecond.</p></li>
+          <li class="reveal"><span class="step_badge">3</span><h3>Guard</h3><p>Realistic team, budget and skill guardrails penalize choices you cannot operate.</p></li>
+          <li class="reveal"><span class="step_badge">4</span><h3>Decide</h3><p>Compare the top three, refine with what if questions, and export the report.</p></li>
+        </ol>
+      </section>
+
+      <!-- STYLES PREVIEW -->
+      <section class="site_section" id="stylesPreview">
+        <div class="section_head section_head_row reveal">
+          <div>
+            <span class="eyebrow_tag">Knowledge base</span>
+            <h2>Ten styles, each with sources</h2>
+          </div>
+          <a href="/styles" class="btn_secondary">Browse all styles <span aria-hidden="true">&#8594;</span></a>
+        </div>
+        <div class="style_marquee" id="stylePreviewRow"></div>
+      </section>
+
+      <!-- PLATFORM TEASER -->
+      <section class="site_section">
+        <div class="platform_teaser reveal">
+          <div>
+            <span class="eyebrow_tag eyebrow_light">Engineering</span>
+            <h2>Shipped by an AI driven pipeline</h2>
+            <p>Every change is risk scored, reviewed by an LLM, canary tested with statistics and rolled back automatically if it regresses. Infrastructure is right sized from traffic forecasts.</p>
+            <a href="/platform" class="btn_light">Explore the platform <span aria-hidden="true">&#8594;</span></a>
+          </div>
+          <ul class="teaser_pipeline" aria-hidden="true">
+            <li><b>AI</b> Change risk scoring</li>
+            <li>Lint and tests</li>
+            <li><b>AI</b> Code review</li>
+            <li>Build and scan</li>
+            <li><b>AI</b> Canary analysis</li>
+            <li><b>AI</b> Infra optimizer</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- USE CASES -->
+      <section class="site_section" id="usecases">
+        <div class="section_head reveal">
+          <span class="eyebrow_tag">Who it is for</span>
+          <h2>Built for every stage of a team</h2>
+        </div>
+        <div class="usecase_grid">
+          <article class="usecase_card reveal">
+            <span class="usecase_tag">Students</span>
+            <h3>Defend your design in the viva</h3>
+            <p>Back every architecture choice in your project report with citations and a clear tradeoff table.</p>
+          </article>
+          <article class="usecase_card reveal">
+            <span class="usecase_tag">Startups</span>
+            <h3>Avoid premature complexity</h3>
+            <p>Get an architecture a small team can actually build, run and afford, with a path to scale later.</p>
+          </article>
+          <article class="usecase_card reveal">
+            <span class="usecase_tag">Enterprise</span>
+            <h3>Align many squads fast</h3>
+            <p>Document decisions consistently and test how growth, compliance or latency targets change the answer.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="site_section" id="faq">
+        <div class="section_head reveal">
+          <span class="eyebrow_tag">FAQ</span>
+          <h2>Questions, answered</h2>
+        </div>
+        <div class="faq_list">
+          <details class="faq_item reveal">
+            <summary>Is the recommendation made by an AI model?</summary>
+            <p>Ranking is done by a transparent scoring engine over a curated knowledge base, so results are repeatable and cited. An optional language model only enriches the explanation text.</p>
+          </details>
+          <details class="faq_item reveal">
+            <summary>Can I trust it for a real project?</summary>
+            <p>It is decision support. It shows its reasoning, sources and cautions so an architect can make the final call with better evidence.</p>
+          </details>
+          <details class="faq_item reveal">
+            <summary>What happens to the data I enter?</summary>
+            <p>Evaluations are stored privately in your account. Emails, keys and identifiers in free text are detected and masked before analysis. Please never enter real secrets.</p>
+          </details>
+          <details class="faq_item reveal">
+            <summary>Does it cost anything?</summary>
+            <p>No. Create a free account and run as many evaluations as you like.</p>
+          </details>
+          <details class="faq_item reveal">
+            <summary>Which architecture styles are covered?</summary>
+            <p>Layered, Modular Monolith, Microservices, Event Driven, Serverless, Microkernel, Space Based, Pipe and Filter, Hexagonal and Jamstack. <a href="/styles">See all ten</a>.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="site_section">
+        <div class="cta_band reveal">
+          <h2>Your next architecture decision deserves evidence.</h2>
+          <p>Create a free account and get your first recommendation in under a minute.</p>
+          <div class="hero_ctas">
+            <a href="/signup" class="btn_light btn_lg">Create free account <span aria-hidden="true">&#8594;</span></a>
+            <a href="/login" class="btn_outline_light btn_lg">I already have one</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- PAGE: STYLES CATALOG -->
+    <main class="site_page hidden" data-page="styles">
+      <section class="page_hero">
+        <span class="eyebrow_tag">Knowledge base</span>
+        <h1>Architecture styles library</h1>
+        <p>Ten curated styles with capability ratings, strengths, weaknesses and the literature they come from.</p>
+        <div class="catalog_tools">
+          <input type="text" id="catalogSearch" placeholder="Search styles, strengths or authors" aria-label="Search styles" />
+          <div class="catalog_filters" id="catalogFilters" role="group" aria-label="Sort styles">
+            <button type="button" class="filter_chip active" data-sort="name">A to Z</button>
+            <button type="button" class="filter_chip" data-sort="scalability">Most scalable</button>
+            <button type="button" class="filter_chip" data-sort="simplicity">Simplest</button>
+            <button type="button" class="filter_chip" data-sort="security">Most secure</button>
+          </div>
+        </div>
+      </section>
+      <section class="site_section site_section_tight">
+        <div class="catalog_grid" id="catalogGrid"></div>
+      </section>
+      <section class="site_section">
+        <div class="cta_band cta_band_small">
+          <h2>Not sure which one fits?</h2>
+          <p>Let the advisor rank all ten against your real constraints.</p>
+          <a href="/signup" class="btn_light btn_lg">Get a recommendation <span aria-hidden="true">&#8594;</span></a>
+        </div>
+      </section>
+    </main>
+
+    <!-- PAGE: PLATFORM -->
+    <main class="site_page hidden" data-page="platform">
+      <section class="page_hero">
+        <span class="eyebrow_tag">Platform and engineering</span>
+        <h1>AI automation from commit to production</h1>
+        <p>How this website is tested, deployed, verified and sized. Numbers below are live from this server and the latest pipeline run.</p>
+      </section>
+      <section class="site_section site_section_tight">
+        <div class="ops_kpis" id="platformKpis"></div>
+      </section>
+      <section class="site_section site_section_tight">
+        <div class="platform_grid">
+          <div class="card section_card">
+            <div class="card_header">
+              <div><span class="eyebrow_tag">Latest run</span><h3>Pipeline stages</h3></div>
+              <span class="badge_soft" id="platformRunMeta">Loading</span>
+            </div>
+            <div class="stage_timeline" id="platformStages"></div>
+          </div>
+          <div class="platform_side">
+            <div class="card section_card">
+              <div class="card_header"><div><span class="eyebrow_tag">Machine decisions</span><h3>AI insights</h3></div></div>
+              <div class="insight_list" id="platformInsights"></div>
+            </div>
+            <div class="card section_card">
+              <div class="card_header"><div><span class="eyebrow_tag">Security</span><h3>Built in protections</h3></div></div>
+              <ul class="check_list">
+                <li>PBKDF2 hashed passwords with unique salts</li>
+                <li>HttpOnly, SameSite session cookies</li>
+                <li>Login lockout after repeated failures</li>
+                <li>Per account report ownership checks</li>
+                <li>Content Security Policy and frame blocking</li>
+                <li>Container image vulnerability scanning</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site_footer_rich">
+      <div class="footer_inner">
+        <div class="footer_brand">
+          <a href="/" class="brand site_brand">
+            <span class="brand_mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></span>
+            <span class="site_brand_text">Architecture<em>Advisor</em></span>
+          </a>
+          <p>Evidence based software architecture decisions, grounded in curated literature.</p>
+        </div>
+        <div class="footer_col">
+          <h4>Product</h4>
+          <a href="/#features">Features</a>
+          <a href="/#demo">Live demo</a>
+          <a href="/styles">Styles library</a>
+        </div>
+        <div class="footer_col">
+          <h4>Engineering</h4>
+          <a href="/platform">AI pipeline</a>
+          <a href="/platform">Security</a>
+          <a href="/#faq">FAQ</a>
+        </div>
+        <div class="footer_col">
+          <h4>Account</h4>
+          <a href="/login">Log in</a>
+          <a href="/signup">Sign up</a>
+          <a href="/app">Open studio</a>
+        </div>
+      </div>
+      <div class="footer_bottom">
+        <span>AI Architecture Advisor · FA23 BSE project</span>
+        <span>Recommendations are advisory. Human architects make the final decision.</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- AUTH SCREEN: LOGIN AND SIGN UP -->
+  <section id="authScreen" class="auth_screen hidden" aria-label="Account access">
+    <div class="auth_brand_panel">
+      <a href="/" class="auth_back">&#8592; Back to website</a>
+      <a href="/" class="brand auth_brand">
+        <div class="brand_mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+        </div>
+        <div>
+          <p class="brand_title brand_title_light">AI Architecture Advisor</p>
+          <p class="brand_subtitle brand_subtitle_light">Grounded Software Architecture Studio</p>
+        </div>
+      </a>
+
+      <div class="auth_pitch">
+        <span class="eyebrow_tag eyebrow_light">Evidence based design decisions</span>
+        <h1 class="auth_headline">Pick the right architecture before you write the first line of code.</h1>
+        <p class="auth_lede">Describe your system, set your quality priorities, and get a ranked, cited recommendation with curated stacks, tradeoffs and a component topology in seconds.</p>
+        <ul class="auth_feature_list">
+          <li><span class="feature_icon" aria-hidden="true">&#10003;</span>10 curated styles grounded in peer reviewed literature</li>
+          <li><span class="feature_icon" aria-hidden="true">&#10003;</span>Team, budget and traffic guardrails against hype driven choices</li>
+          <li><span class="feature_icon" aria-hidden="true">&#10003;</span>What if refinement, PDF export and saved history per account</li>
+        </ul>
+      </div>
+
+      <div class="auth_stats">
+        <div><strong>10</strong><span>Styles</span></div>
+        <div><strong>&lt;1 ms</strong><span>Grounding</span></div>
+        <div><strong>100%</strong><span>Cited</span></div>
+      </div>
+    </div>
+
+    <div class="auth_form_panel">
+      <div class="auth_card">
+        <div class="auth_switch" role="tablist" aria-label="Choose login or sign up">
+          <button type="button" class="auth_switch_btn active" role="tab" aria-selected="true" data-auth="login" id="loginTabBtn">Log in</button>
+          <button type="button" class="auth_switch_btn" role="tab" aria-selected="false" data-auth="signup" id="signupTabBtn">Sign up</button>
+          <span class="auth_switch_glider" aria-hidden="true"></span>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form id="loginForm" class="auth_form" novalidate>
+          <div class="auth_heading">
+            <h2>Welcome back</h2>
+            <p class="muted_text">Log in to continue designing with evidence.</p>
+          </div>
+          <div id="loginErrors" class="error_box hidden" role="alert"></div>
+          <div class="field_group">
+            <label for="loginEmail">Email address</label>
+            <input id="loginEmail" type="email" autocomplete="username" placeholder="you@example.com" required />
+          </div>
+          <div class="field_group">
+            <label for="loginPassword">Password</label>
+            <div class="password_wrap">
+              <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Your password" required />
+              <button type="button" class="pw_toggle" data-pw="loginPassword" aria-label="Show password">Show</button>
+            </div>
+          </div>
+          <button type="submit" class="btn_primary full_width cta_btn" id="loginSubmit">
+            <span>Log in</span><span class="cta_arrow" aria-hidden="true">&#8594;</span>
+          </button>
+          <p class="auth_footnote">New here? <button type="button" class="link_btn" data-auth-jump="signup">Create a free account</button></p>
+        </form>
+
+        <!-- SIGN UP FORM -->
+        <form id="signupForm" class="auth_form hidden" novalidate>
+          <div class="auth_heading">
+            <h2>Create your account</h2>
+            <p class="muted_text">Your evaluations and reports are saved privately to your account.</p>
+          </div>
+          <div id="signupErrors" class="error_box hidden" role="alert"></div>
+          <div class="field_group">
+            <label for="signupName">Full name</label>
+            <input id="signupName" type="text" autocomplete="name" placeholder="Your full name" required />
+          </div>
+          <div class="field_group">
+            <label for="signupEmail">Email address</label>
+            <input id="signupEmail" type="email" autocomplete="email" placeholder="you@example.com" required />
+          </div>
+          <div class="field_group">
+            <label for="signupRole">I am a</label>
+            <select id="signupRole">
+              <option value="architect">Software Architect</option>
+              <option value="developer">Developer</option>
+              <option value="student">Student</option>
+              <option value="manager">Engineering Manager</option>
+            </select>
+          </div>
+          <div class="field_group">
+            <label for="signupPassword">Password</label>
+            <div class="password_wrap">
+              <input id="signupPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters with a number" required />
+              <button type="button" class="pw_toggle" data-pw="signupPassword" aria-label="Show password">Show</button>
+            </div>
+            <div class="pw_meter" aria-hidden="true"><span id="pwMeterFill"></span></div>
+            <small id="pwMeterLabel" class="pw_meter_label">Use 8 or more characters with letters and numbers.</small>
+          </div>
+          <div class="field_group">
+            <label for="signupConfirm">Confirm password</label>
+            <input id="signupConfirm" type="password" autocomplete="new-password" placeholder="Repeat your password" required />
+          </div>
+          <label class="check_row"><input type="checkbox" id="signupAgree" /> <span>I understand recommendations are advisory and I will not enter confidential data.</span></label>
+          <button type="submit" class="btn_primary full_width cta_btn" id="signupSubmit">
+            <span>Create account</span><span class="cta_arrow" aria-hidden="true">&#8594;</span>
+          </button>
+          <p class="auth_footnote">Already registered? <button type="button" class="link_btn" data-auth-jump="login">Log in instead</button></p>
+        </form>
+      </div>
+      <p class="auth_legal">Passwords are salted and hashed with PBKDF2. Sessions use secure HttpOnly cookies.</p>
+    </div>
+  </section>
+
+  <div id="appShell" class="hidden">
+
+  <header class="topbar">
+    <div class="topbar_inner">
+      <a href="/app" class="brand">
+        <div class="brand_mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
+        </div>
+        <div>
+          <p class="brand_title">AI Architecture Advisor</p>
+          <p class="brand_subtitle">Grounded Software Architecture Studio</p>
+        </div>
+      </a>
+
+      <nav class="nav_tabs" aria-label="Primary Views">
+        <button class="nav_tab active" data-tab="advisorView">Advisor Studio</button>
+        <button class="nav_tab" data-tab="kbView">Knowledge Base</button>
+        <button class="nav_tab" data-tab="historyView">History</button>
+        <button class="nav_tab" data-tab="pipelineView">AI Pipeline</button>
+      </nav>
+
+      <div class="topbar_right">
+        <div class="milestone_pill" id="healthBadge" title="Live service health">
+          <span class="pulse_dot" aria-hidden="true"></span>
+          <span id="healthText">Checking</span>
+        </div>
+        <div class="user_menu">
+          <button type="button" class="user_btn" id="userMenuBtn" aria-haspopup="true" aria-expanded="false">
+            <span class="avatar" id="userAvatar">A</span>
+            <span class="user_btn_name" id="userMenuName">Account</span>
+            <span class="caret" aria-hidden="true">&#9662;</span>
+          </button>
+          <div class="user_dropdown hidden" id="userDropdown" role="menu">
+            <div class="dropdown_head">
+              <strong id="dropdownName">Account</strong>
+              <span class="muted_text" id="dropdownEmail"></span>
+            </div>
+            <button type="button" class="dropdown_item" data-goto="accountView" role="menuitem">My account</button>
+            <button type="button" class="dropdown_item" data-goto="historyView" role="menuitem">My evaluations</button>
+            <a href="/" class="dropdown_item" role="menuitem">Visit website</a>
+            <button type="button" class="dropdown_item dropdown_danger" id="logoutBtn" role="menuitem">Log out</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="advisory_banner" role="note" aria-label="Advisory and Privacy Notice">
+      <div class="advisory_badge">Advisory &amp; Privacy</div>
+      <p class="advisory_copy">
+        Recommendations are advisory decision support grounded in curated software architecture literature.
+        Human architects make the final choice. Do not enter confidential secrets, credentials, or personal customer data.
+      </p>
+    </section>
+
+    <!-- MAIN VIEW: ADVISOR STUDIO -->
+    <section id="advisorView" class="view_panel active">
+      <div class="workspace_grid">
+        <!-- LEFT RAIL: STICKY REQUIREMENT STUDIO -->
+        <aside class="card form_card">
+          <div class="card_header">
+            <div>
+              <span class="eyebrow_tag">Step Input Studio</span>
+              <h2>System Blueprint</h2>
+            </div>
+            <span class="badge_soft">US 01 &amp; US 02</span>
+          </div>
+
+          <div class="preset_section">
+            <label class="section_label">Instant Demo Scenarios</label>
+            <div id="presetButtons" class="preset_chips"></div>
+          </div>
+
+          <form id="requirementForm" novalidate>
+            <div id="formErrors" class="error_box hidden" role="alert"></div>
+
+            <div class="form_block">
+              <div class="block_title"><span class="step_num">01</span> Core System Context</div>
+
+              <div class="field_group">
+                <label for="systemName">System Name <span class="req_star">*</span></label>
+                <input id="systemName" name="systemName" type="text" placeholder="e.g. AI Architecture Advisor" required />
+              </div>
+
+              <div class="field_group">
+                <label for="domain">Target Domain <span class="req_star">*</span></label>
+                <select id="domain" name="domain" required>
+                  <option value="General SaaS">General SaaS</option>
+                  <option value="Ecommerce and Retail">Ecommerce and Retail</option>
+                  <option value="Fintech and Banking">Fintech and Banking</option>
+                  <option value="Healthcare and Compliance">Healthcare and Compliance</option>
+                  <option value="IoT and Telemetry">IoT and Telemetry</option>
+                  <option value="Data Analytics and Media">Data Analytics and Media</option>
+                  <option value="Developer Platform and Extensions">Developer Platform and Extensions</option>
+                  <option value="Content Portal and Marketing">Content Portal and Marketing</option>
+                  <option value="High Concurrency Ticketing and Gaming">High Concurrency Ticketing and Gaming</option>
+                  <option value="Internal Business Tool">Internal Business Tool</option>
+                </select>
+              </div>
+
+              <div class="field_group">
+                <label for="functionalNeeds">Functional Needs &amp; Goals <span class="req_star">*</span></label>
+                <textarea id="functionalNeeds" name="functionalNeeds" rows="3" placeholder="Describe what the software does, primary user workflows, and key integrations..." required></textarea>
+              </div>
+
+              <div class="field_group">
+                <label for="technicalConstraints">Technical Constraints (Optional)</label>
+                <textarea id="technicalConstraints" name="technicalConstraints" rows="2" placeholder="e.g. single hosting server, strict ACID transactions, avoid cold starts..."></textarea>
+              </div>
+            </div>
+
+            <div class="form_block">
+              <div class="block_title"><span class="step_num">02</span> Team, Budget &amp; Load</div>
+              <div class="constraints_grid">
+                <div class="field_group">
+                  <label for="teamSize">Team Size</label>
+                  <select id="teamSize" name="teamSize">
+                    <option value="small">Small (1 to 3 Engineers)</option>
+                    <option value="medium">Medium (4 to 10 Engineers)</option>
+                    <option value="growing">Growing (11 to 20 Engineers)</option>
+                    <option value="large">Large (20 Plus Engineers)</option>
+                  </select>
+                </div>
+
+                <div class="field_group">
+                  <label for="budget">Budget Level</label>
+                  <select id="budget" name="budget">
+                    <option value="low">Low (Student or Lean MVP)</option>
+                    <option value="moderate">Moderate (Commercial)</option>
+                    <option value="high">High (Enterprise Scale)</option>
+                  </select>
+                </div>
+
+                <div class="field_group">
+                  <label for="teamSkill">Team Experience</label>
+                  <select id="teamSkill" name="teamSkill">
+                    <option value="junior">Junior or Generalist</option>
+                    <option value="intermediate" selected>Intermediate Full Stack</option>
+                    <option value="senior">Senior Distributed Systems</option>
+                  </select>
+                </div>
+
+                <div class="field_group">
+                  <label for="trafficPattern">Traffic Pattern</label>
+                  <select id="trafficPattern" name="trafficPattern">
+                    <option value="steady">Steady Business Load</option>
+                    <option value="spiky">Spiky or Unpredictable</option>
+                    <option value="streaming">Continuous Streaming</option>
+                    <option value="extreme_peak">Extreme Flash Peaks</option>
+                    <option value="batch">Scheduled Batch ETL</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="qa_section">
+              <div class="block_title"><span class="step_num">03</span> Quality Priorities (1 to 5)</div>
+              <div id="qaSliders" class="qa_grid"></div>
+            </div>
+
+            <button type="submit" id="submitBtn" class="btn_primary full_width cta_btn">
+              <span>Predict Best Architecture</span>
+              <span class="cta_arrow" aria-hidden="true">&#8594;</span>
+            </button>
+          </form>
+        </aside>
+
+        <!-- RIGHT STAGE: ARCHITECTURAL SHOWCASE -->
+        <section class="dashboard_col">
+          <div id="emptyState" class="card welcome_card">
+            <div class="welcome_hero">
+              <div>
+                <span class="eyebrow_tag">Grounded Decision Engine</span>
+                <h2>Design with Evidence, Not Guesswork</h2>
+                <p class="welcome_desc">
+                  Select an instant scenario on the left or describe your own software system.
+                  Every recommendation is grounded in 10 peer reviewed architectural styles,
+                  checked against realistic team and budget guardrails, and synthesized into an
+                  interactive tradeoff studio.
+                </p>
+              </div>
+              <div class="hero_metrics">
+                <div class="metric_tile">
+                  <strong>10</strong>
+                  <span>Curated Styles</span>
+                </div>
+                <div class="metric_tile">
+                  <strong>&lt;1 ms</strong>
+                  <span>KB Grounding</span>
+                </div>
+                <div class="metric_tile">
+                  <strong>100%</strong>
+                  <span>Cited Output</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pipeline_strip">
+              <div class="pipeline_node">
+                <span class="node_num">01</span>
+                <strong>Save First</strong>
+                <small>Persist requirements safely</small>
+              </div>
+              <div class="pipeline_connector" aria-hidden="true">&#8594;</div>
+              <div class="pipeline_node">
+                <span class="node_num">02</span>
+                <strong>KB Grounding</strong>
+                <small>Attribute &amp; negation scoring</small>
+              </div>
+              <div class="pipeline_connector" aria-hidden="true">&#8594;</div>
+              <div class="pipeline_node">
+                <span class="node_num">03</span>
+                <strong>Guardrails</strong>
+                <small>Anti hype team &amp; cost check</small>
+              </div>
+              <div class="pipeline_connector" aria-hidden="true">&#8594;</div>
+              <div class="pipeline_node">
+                <span class="node_num">04</span>
+                <strong>Synthesis</strong>
+                <small>Tradeoffs, stacks &amp; export</small>
+              </div>
+            </div>
+          </div>
+
+          <div id="loadingState" class="card loading_card hidden" aria-live="polite">
+            <div class="spinner" aria-hidden="true"></div>
+            <div>
+              <strong>Analyzing your architecture</strong>
+              <p class="muted_text" id="loadingStep">Saving requirements</p>
+            </div>
+          </div>
+
+          <div id="resultsContainer" class="hidden">
+            <div id="piiAlertBox" class="warning_box hidden"></div>
+            <div id="followUpBanner" class="followup_banner hidden"></div>
+
+            <div class="telemetry_strip card" id="telemetryStrip"></div>
+
+            <!-- RANK 1 HERO SPOTLIGHT -->
+            <div id="heroSpotlight"></div>
+
+            <!-- RANK 2 & 3 RUNNER UP BENTO GRID -->
+            <div id="runnerUpGrid" class="runner_up_grid"></div>
+
+            <!-- RADAR PROFILE + ALL 10 STYLES OVERVIEW -->
+            <div class="analytics_bento">
+              <div class="card section_card">
+                <div class="card_header">
+                  <div>
+                    <span class="eyebrow_tag">Priority Footprint</span>
+                    <h3>Attribute Alignment Radar</h3>
+                  </div>
+                  <span class="badge_soft">Your Targets vs Rank 1</span>
+                </div>
+                <div id="radarChartWrap" class="radar_wrap"></div>
+              </div>
+
+              <div class="card section_card">
+                <div class="card_header">
+                  <div>
+                    <span class="eyebrow_tag">Full Landscape</span>
+                    <h3>All 10 Knowledge Base Styles</h3>
+                  </div>
+                  <span class="badge_soft">Match Scores</span>
+                </div>
+                <div id="allScoresChart" class="scores_bars"></div>
+              </div>
+            </div>
+
+            <!-- SIDE BY SIDE TRADEOFF MATRIX -->
+            <div class="card section_card">
+              <div class="card_header">
+                <div>
+                  <span class="eyebrow_tag">Decision Comparison</span>
+                  <h3>Side by Side Tradeoff Matrix</h3>
+                </div>
+                <span class="badge_soft">US 05</span>
+              </div>
+              <div class="table_wrap">
+                <table id="tradeoffTable" class="tradeoff_table"></table>
+              </div>
+            </div>
+
+            <!-- FOLLOW UP STUDIO -->
+            <div class="card section_card followup_studio">
+              <div class="card_header">
+                <div>
+                  <span class="eyebrow_tag">Interactive Refinement</span>
+                  <h3>Follow Up Questions &amp; What If Analysis</h3>
+                </div>
+                <span class="badge_soft">US 06</span>
+              </div>
+              <p class="muted_text">
+                Test how team growth, stricter latency, or new plugin demands shift the recommended architecture, or ask why an alternative scored lower.
+              </p>
+              <div id="quickFollowUpChips" class="preset_chips"></div>
+              <form id="followUpForm" class="followup_form">
+                <input id="followUpInput" type="text" placeholder="e.g. Team grew to 30 engineers across 5 squads and needs independent deploys" />
+                <button type="submit" class="btn_primary">Refine Model</button>
+              </form>
+              <div id="followUpError" class="error_box hidden"></div>
+            </div>
+
+            <!-- EXPORT & FEEDBACK DOCK -->
+            <div class="export_feedback_grid">
+              <div class="card section_card">
+                <div class="card_header">
+                  <div>
+                    <span class="eyebrow_tag">Deliverable</span>
+                    <h3>Export Advisory Report</h3>
+                  </div>
+                  <span class="badge_soft">US 07</span>
+                </div>
+                <p class="muted_text">Download the full grounded report with inputs, literature citations, curated stacks, and tradeoff comparisons.</p>
+                <div class="export_buttons">
+                  <button type="button" id="exportMdBtn" class="btn_secondary">Download Markdown (.md)</button>
+                  <button type="button" id="exportPdfBtn" class="btn_primary">Download PDF (.pdf)</button>
+                </div>
+              </div>
+
+              <div class="card section_card">
+                <div class="card_header">
+                  <div>
+                    <span class="eyebrow_tag">Quality Loop</span>
+                    <h3>Rate Explanation Clarity</h3>
+                  </div>
+                  <span class="badge_soft">US 11</span>
+                </div>
+                <form id="feedbackForm" class="feedback_form">
+                  <div class="rating_pills_group">
+                    <div>
+                      <span class="rating_label">Overall Fit</span>
+                      <div class="star_pills" id="overallRatingPills"></div>
+                    </div>
+                    <div>
+                      <span class="rating_label">Clarity</span>
+                      <div class="star_pills" id="clarityRatingPills"></div>
+                    </div>
+                  </div>
+                  <div class="feedback_submit_row">
+                    <input id="feedbackComments" type="text" placeholder="Optional review note..." />
+                    <button type="submit" class="btn_secondary">Save Rating</button>
+                  </div>
+                  <div id="feedbackStatus" class="success_text hidden"></div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- VIEW: KNOWLEDGE BASE GALLERY -->
+    <section id="kbView" class="view_panel">
+      <div class="card section_card">
+        <div class="card_header kb_toolbar">
+          <div>
+            <span class="eyebrow_tag">Verified Literature</span>
+            <h2>Curated Architecture Knowledge Base</h2>
+            <p class="muted_text">Browse all 10 grounded architectural styles, capability ratings, and literature citations.</p>
+          </div>
+          <div class="kb_search_box">
+            <input id="kbSearchInput" type="text" placeholder="Filter styles, authors, or strengths..." />
+          </div>
+        </div>
+        <div id="kbGrid" class="kb_grid"></div>
+      </div>
+    </section>
+
+    <!-- VIEW: SESSION HISTORY -->
+    <section id="historyView" class="view_panel">
+      <div class="card section_card">
+        <div class="card_header">
+          <div>
+            <span class="eyebrow_tag">Persisted Evaluations</span>
+            <h2>My Evaluation History</h2>
+            <p class="muted_text">Every evaluation is saved to your account. Reopen any report to review, refine or export it.</p>
+          </div>
+          <button type="button" id="refreshHistoryBtn" class="btn_secondary">Refresh History</button>
+        </div>
+        <div id="historyList" class="history_list"></div>
+      </div>
+    </section>
+
+    <!-- VIEW: AI CI/CD PIPELINE -->
+    <section id="pipelineView" class="view_panel">
+      <div class="card section_card pipeline_hero">
+        <div class="card_header">
+          <div>
+            <span class="eyebrow_tag">DevOps Intelligence</span>
+            <h2>AI Driven CI/CD and Infrastructure</h2>
+            <p class="muted_text">Live service telemetry from this deployment plus the result of the most recent automated pipeline run.</p>
+          </div>
+          <button type="button" id="refreshOpsBtn" class="btn_secondary">Refresh</button>
+        </div>
+        <div id="opsKpis" class="ops_kpis"></div>
+      </div>
+
+      <div class="card section_card">
+        <div class="card_header">
+          <div>
+            <span class="eyebrow_tag">Latest Run</span>
+            <h3>Pipeline Stages</h3>
+          </div>
+          <span class="badge_soft" id="pipelineRunMeta">No run yet</span>
+        </div>
+        <div id="pipelineStages" class="stage_timeline"></div>
+      </div>
+
+      <div class="analytics_bento">
+        <div class="card section_card">
+          <div class="card_header">
+            <div>
+              <span class="eyebrow_tag">Machine Decisions</span>
+              <h3>AI Insights</h3>
+            </div>
+          </div>
+          <div id="pipelineInsights" class="insight_list"></div>
+        </div>
+        <div class="card section_card">
+          <div class="card_header">
+            <div>
+              <span class="eyebrow_tag">How it works</span>
+              <h3>Automation Layers</h3>
+            </div>
+          </div>
+          <ol class="automation_list">
+            <li><strong>Change risk scoring</strong><span>Every commit is scored from the files it touches, churn and history, then only impacted tests are selected.</span></li>
+            <li><strong>AI code review</strong><span>Pull requests get an LLM review with a static fallback when no API key is configured.</span></li>
+            <li><strong>Canary analysis</strong><span>Staging latency and error rates are compared against the baseline with statistical anomaly detection before promotion.</span></li>
+            <li><strong>Auto rollback</strong><span>A failed canary or smoke test redeploys the last good image automatically.</span></li>
+            <li><strong>Infra optimizer</strong><span>A nightly job forecasts load and recommends right sized compute and scaling limits.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: ACCOUNT -->
+    <section id="accountView" class="view_panel">
+      <div class="account_grid">
+        <div class="card section_card profile_card">
+          <div class="profile_top">
+            <span class="avatar avatar_lg" id="profileAvatar">A</span>
+            <div>
+              <h2 id="profileName">Account</h2>
+              <p class="muted_text" id="profileEmail"></p>
+              <span class="badge_soft" id="profileRole">Architect</span>
+            </div>
+          </div>
+          <dl class="profile_meta">
+            <div><dt>Member since</dt><dd id="profileSince">Today</dd></div>
+            <div><dt>Account ID</dt><dd id="profileId">USR</dd></div>
+          </dl>
+          <button type="button" class="btn_secondary" id="accountLogoutBtn">Log out of this device</button>
+        </div>
+        <div class="card section_card">
+          <div class="card_header">
+            <div>
+              <span class="eyebrow_tag">Your activity</span>
+              <h3>Usage Summary</h3>
+            </div>
+          </div>
+          <div id="accountStats" class="ops_kpis"></div>
+          <div class="account_cta">
+            <p class="muted_text">Ready for the next design decision?</p>
+            <button type="button" class="btn_primary" data-goto="advisorView">Start a new evaluation</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site_footer">
+    <span>AI Architecture Advisor</span>
+    <span class="muted_text" id="footerVersion">Version loading</span>
+  </footer>
+  </div>
+
+  <div id="toastStack" class="toast_stack" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

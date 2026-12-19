@@ -1,0 +1,51 @@
+name: AI Infra Optimizer
+
+on:
+  schedule:
+    - cron: "0 2 * * *"   # nightly at 02:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Forecast load and right size fleet
+        id: opt
+        run: python ci/ai_infra_optimizer.py --url "${{ vars.PRODUCTION_URL }}"
+      - name: Terraform drift check
+        working-directory: infra/terraform
+        continue-on-error: true
+        run: |
+          terraform init -backend=false
+          terraform validate
+      - name: Open right sizing pull request
+        if: steps.opt.outputs.drift == 'true'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          python - <<'PY'
+          import json, re, pathlib
+          rec = json.load(open("reports/ai_recommended.tfvars.json"))
+          p = pathlib.Path("infra/terraform/terraform.tfvars")
+          s = p.read_text()
+          for k, v in rec.items():
+              val = f'"{v}"' if isinstance(v, str) else str(v)
+              s = re.sub(rf'^{k}\s*=.*$', f'{k:<15} = {val}', s, flags=re.M)
+          p.write_text(s)
+          PY
+          BRANCH="ai/rightsize-$(date +%Y%m%d)"
+          git config user.name "ai-infra-optimizer"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git commit -am "Right size fleet to ${{ steps.opt.outputs.instance_type }} (AI optimizer)"
+          git push -u origin "$BRANCH"
+          gh pr create --title "AI right sizing: ${{ steps.opt.outputs.instance_type }}" \
+            --body "$(python -c 'import json;r=json.load(open("reports/infra_recommendation.json"));print("Forecast peak %.0f rpm (95%% upper %.0f). Recommended %s x %s, monthly %s USD vs current %s USD." % (r["forecastPeakRpm"], r["forecastUpper95Rpm"], r["recommended"]["instance_count"], r["recommended"]["instance_type"], r["recommended"]["monthlyUsd"], r["current"]["monthlyUsd"]))')"
+      - uses: actions/upload-artifact@v4
+        with: { name: infra-recommendation, path: reports/ }

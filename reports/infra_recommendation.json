@@ -1,0 +1,83 @@
+{
+  "historyDays": 45,
+  "liveRequestsPerMinute": null,
+  "model": {
+    "type": "Holt Winters additive, weekly season",
+    "alpha": 0.1,
+    "beta": 0.1,
+    "gamma": 0.5,
+    "rmse": 6.03
+  },
+  "forecastPeakRpm": 121.6,
+  "forecastUpper95Rpm": 133.5,
+  "forecast": [
+    58.9,
+    57.1,
+    106.5,
+    113.9,
+    113.0,
+    101.0,
+    89.1,
+    66.6,
+    64.8,
+    114.3,
+    121.6,
+    120.7,
+    108.8,
+    96.9
+  ],
+  "serviceTimeMs": 15.44,
+  "requiredVcpu": 0.298,
+  "recommended": {
+    "instance_type": "t3.micro",
+    "instance_count": 2,
+    "asg_min": 2,
+    "asg_max": 3,
+    "monthlyUsd": 15.18
+  },
+  "current": {
+    "instance_type": "t3.medium",
+    "instance_count": 2,
+    "monthlyUsd": 60.74
+  },
+  "rightSizingDrift": true,
+  "monthlySavingsUsd": 45.56,
+  "alternatives": [
+    {
+      "type": "t3.micro",
+      "vcpu": 2,
+      "memGb": 1,
+      "usdHour": 0.0104,
+      "instances": 2,
+      "monthlyUsd": 15.18,
+      "effectiveVcpu": 0.8
+    },
+    {
+      "type": "t3.small",
+      "vcpu": 2,
+      "memGb": 2,
+      "usdHour": 0.0208,
+      "instances": 2,
+      "monthlyUsd": 30.37,
+      "effectiveVcpu": 0.8
+    },
+    {
+      "type": "t3.medium",
+      "vcpu": 2,
+      "memGb": 4,
+      "usdHour": 0.0416,
+      "instances": 2,
+      "monthlyUsd": 60.74,
+      "effectiveVcpu": 0.8
+    },
+    {
+      "type": "t3.large",
+      "vcpu": 2,
+      "memGb": 8,
+      "usdHour": 0.0832,
+      "instances": 2,
+      "monthlyUsd": 121.47,
+      "effectiveVcpu": 0.8
+    }
+  ]
+}

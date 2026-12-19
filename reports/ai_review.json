@@ -1,0 +1,11 @@
+{
+  "summary": "Static analyzer reviewed the change and raised 0 finding(s).",
+  "findings": [],
+  "engine": "static analyzer",
+  "counts": {
+    "critical": 0,
+    "major": 0,
+    "minor": 0
+  },
+  "filesReviewed": 25
+}

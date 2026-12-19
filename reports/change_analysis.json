@@ -1,0 +1,41 @@
+{
+  "changedFiles": 34,
+  "features": {
+    "n_files": 34.0,
+    "lines_k": 8.712,
+    "auth": 1.0,
+    "backend": 1.0,
+    "frontend": 1.0,
+    "infra": 1.0,
+    "tests": 1.0,
+    "docs_only": 0.0
+  },
+  "riskProbability": 1.0,
+  "riskLevel": "high",
+  "modelTrainingAccuracy": 0.75,
+  "trainingSamples": 120,
+  "topRiskDrivers": [
+    {
+      "feature": "docs_only",
+      "weight": -0.651
+    },
+    {
+      "feature": "lines_k",
+      "weight": 0.533
+    },
+    {
+      "feature": "n_files",
+      "weight": 0.508
+    },
+    {
+      "feature": "backend",
+      "weight": 0.397
+    }
+  ],
+  "runFullSuite": true,
+  "selectedTests": [
+    "tests.test_advisor",
+    "tests.test_auth_api"
+  ],
+  "skippedTests": []
+}

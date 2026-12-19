@@ -1,0 +1,46 @@
+{
+  "url": "http://127.0.0.1:8010",
+  "passed": true,
+  "steps": [
+    {
+      "step": "Health endpoint",
+      "pass": true,
+      "detail": "version 1.0.0"
+    },
+    {
+      "step": "Unauthenticated access blocked",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "step": "Sign up creates session",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "step": "Session resolves user",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "step": "Recommendation generated",
+      "pass": true,
+      "detail": "Modular Monolith"
+    },
+    {
+      "step": "History persisted",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "step": "PDF export",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "step": "Logout ends session",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

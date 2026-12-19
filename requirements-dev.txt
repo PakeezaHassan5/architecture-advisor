@@ -1,0 +1,4 @@
+# The application itself uses only the Python standard library.
+# These tools are used by the CI/CD pipeline.
+ruff==0.8.4
+coverage==7.6.10

@@ -1,0 +1,20 @@
+# Optional Render Blueprint. The deployment guide uses the Render dashboard instead,
+# but this file creates the same backend service in one click (New > Blueprint).
+services:
+  - type: web
+    name: architecture-advisor-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: ADVISOR_SECURE_COOKIES
+        value: "1"
+      - key: DEPLOY_ENV
+        value: production
+      - key: OPENAI_API_KEY
+        sync: false

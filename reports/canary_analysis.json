@@ -1,0 +1,52 @@
+{
+  "verdict": "PROMOTE",
+  "confidence": 1.0,
+  "reasons": [],
+  "checks": [
+    {
+      "check": "SLO p95 latency",
+      "value": 16.7,
+      "limit": 300.0,
+      "pass": true
+    },
+    {
+      "check": "SLO error rate",
+      "value": 0.0,
+      "limit": 0.01,
+      "pass": true
+    },
+    {
+      "check": "EWMA latency spikes",
+      "value": 6,
+      "limit": "10% of probes",
+      "pass": true
+    },
+    {
+      "check": "Latency regression vs baseline (Mann Whitney U)",
+      "value": "median +2%, p=0.0069",
+      "limit": "p<0.01 and >25%",
+      "pass": true
+    },
+    {
+      "check": "Error rate vs baseline (z test)",
+      "value": "p=1.0000",
+      "limit": "p<0.05",
+      "pass": true
+    }
+  ],
+  "canary": {
+    "p50": 15.58,
+    "p95": 16.7,
+    "mean": 15.44,
+    "errorRate": 0.0,
+    "errors": 0
+  },
+  "baseline": {
+    "p50": 15.34,
+    "p95": 23.58,
+    "mean": 13.43,
+    "errorRate": 0.0,
+    "errors": 0,
+    "recordedAt": "2026-12-19T07:08:38.547751+00:00"
+  }
+}

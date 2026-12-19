@@ -1,0 +1,16 @@
+# Local and single VM deployment. Blue and green slots let deploy.sh switch traffic safely.
+services:
+  advisor:
+    image: ${ADVISOR_IMAGE:-ghcr.io/OWNER/ai-architecture-advisor:latest}
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${ADVISOR_PUBLIC_PORT:-8000}:8000"
+    environment:
+      DEPLOY_ENV: ${DEPLOY_ENV:-production}
+      ADVISOR_BUDGET_CAP_USD: ${ADVISOR_BUDGET_CAP_USD:-100}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    volumes:
+      - advisor_data:/data
+volumes:
+  advisor_data:

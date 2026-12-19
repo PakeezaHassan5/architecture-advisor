@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "advisor", "runtimeExecutable": "python", "runtimeArgs": ["app.py"], "port": 8010, "env": { "ADVISOR_PORT": "8010" } }
+  ]
+}

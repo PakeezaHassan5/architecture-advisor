@@ -1,0 +1,10 @@
+line-length = 130
+target-version = "py312"
+
+[lint]
+select = ["E", "F", "W", "B", "S"]
+ignore = ["S101", "S310", "S603", "S607", "B008", "B905", "E731", "E501"]
+
+[lint.per-file-ignores]
+"tests/*" = ["S"]
+"ci/*" = ["S"]

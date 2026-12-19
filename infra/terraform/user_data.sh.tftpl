@@ -1,0 +1,6 @@
+#!/bin/bash
+set -euo pipefail
+dnf install -y docker
+systemctl enable --now docker
+docker run -d --name advisor --restart unless-stopped -p 8000:8000 \
+  -e DEPLOY_ENV=${environment} -v /opt/advisor:/data ${image}

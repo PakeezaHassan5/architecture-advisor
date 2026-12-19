@@ -1,7 +1,13 @@
-# AI Automation in CI/CD for Deployment and Infrastructure Management
+# Employing AI Automation Techniques in CI/CD Pipelines for the AI Architecture Advisor
 
-**Project:** AI Architecture Advisor (web application)
-**Team:** FA23-BSE-049, 151
+**COMSATS University Islamabad**
+**Lahore Campus**
+**Course:** Software Construction and Development
+**Assignment:** Theory Assignment 4
+**Project:** AI Architecture Advisor
+**Group Members**
+- Fatima Khalid (FA23-BSE-049)
+- Pakeeza Hassan (FA23-BSE-151)
 **Date:** 19 December 2026
 **Repository paths referenced in this report are relative to the project root.**
 
@@ -322,21 +328,21 @@ For GitHub: push the repository, add the `OPENAI_API_KEY`, `AWS_DEPLOY_ROLE_ARN`
 
 ---
 
-## 6. Benefits Achieved
+## 6. Results and Benefits
 
 | Area | Before | After |
 |---|---|---|
-| Test time on small changes | n/a (manual) | Docs changes skip tests; UI changes run 1 of 2 modules |
+| Test selection | Full manual selection | Documentation changes skip tests; eligible UI changes can run only impacted tests |
 | Code review | Manual only | Automatic LLM/static review on every PR, blocking on critical issues |
 | Bad release detection | None | Statistical canary caught a +316% regression a fixed threshold missed |
-| Recovery | Manual | Automatic rollback in staging and production |
+| Recovery | Manual | Automatic rollback on staging; production rollback is configured for the optional AWS workflow |
 | Infrastructure cost | Fixed sizing | Forecast based right sizing: 75% (45.56 USD per month) saving proposed |
 | Website | Single screen app opening on a form | Public home page with live demo, styles library, platform page, real URLs and auth aware routing |
 | Security | Open reports, no accounts | Hashed passwords, HttpOnly sessions, ownership checks, lockout, CSP, image CVE scan |
 
 ---
 
-## 7. Limitations and Future Work
+## 7. Challenges, Limitations and Future Work
 
 * The risk model and traffic forecast start from seeded history; accuracy improves as real builds and traffic are appended.
 * The LLM review needs an API key; without one the static analyzer is used (lower recall for logic bugs).
@@ -346,7 +352,11 @@ For GitHub: push the repository, add the `OPENAI_API_KEY`, `AWS_DEPLOY_ROLE_ARN`
 
 ---
 
-## 8. Files Added or Changed
+## 8. Conclusion
+
+The AI Architecture Advisor combines a grounded architecture recommendation service with an automated delivery pipeline. Automated tests, linting, container scanning, smoke tests and statistical canary checks provide repeatable quality gates, while AI-assisted change analysis, code review and infrastructure forecasting help prioritize review and operational decisions. The local test suite passed all 24 tests during preparation of this report. Cloud infrastructure changes remain subject to human approval, and the AWS production workflow has not been exercised against a live AWS account. These limits are documented so that measured local results are not confused with production validation.
+
+## 9. Files Added or Changed
 
 **Product:** `backend/auth.py` (new), `backend/metrics.py` (new), `backend/api_server.py`, `backend/config.py`, `frontend/index.html`, `frontend/app.js`, `frontend/styles.css`, `tests/test_auth_api.py` (new), `tests/test_advisor.py` (selector allowlist). The website work added the public pages, router and live demo to `frontend/index.html`, `frontend/app.js` and `frontend/styles.css`, and the `POST /api/preview` endpoint to `backend/api_server.py`.
 

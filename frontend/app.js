@@ -6,35 +6,35 @@
  */
 
 const QA_DEFINITIONS = [
-  { key: "scalability", label: "Scalability", defaultVal: 3 },
-  { key: "security", label: "Security", defaultVal: 4 },
-  { key: "performance", label: "Performance", defaultVal: 3 },
-  { key: "maintainability", label: "Maintainability", defaultVal: 4 },
-  { key: "extensibility", label: "Extensibility", defaultVal: 3 },
-  { key: "simplicity", label: "Simplicity", defaultVal: 4 },
-  { key: "consistency", label: "Consistency", defaultVal: 4 },
-  { key: "faultIsolation", label: "Isolation", defaultVal: 2 },
+  { key: "scalability", label: "More users", defaultVal: 3 },
+  { key: "security", label: "Protect data", defaultVal: 4 },
+  { key: "performance", label: "Quick response", defaultVal: 3 },
+  { key: "maintainability", label: "Easy to maintain", defaultVal: 4 },
+  { key: "extensibility", label: "Easy to change", defaultVal: 3 },
+  { key: "simplicity", label: "Keep it simple", defaultVal: 4 },
+  { key: "consistency", label: "Keep in sync", defaultVal: 4 },
+  { key: "faultIsolation", label: "Limit failures", defaultVal: 2 },
 ];
 
 const QUICK_FOLLOWUPS = [
-  "Team grew to 30 engineers across 5 squads and needs independent deploys",
-  "Why not Microservices?",
-  "Strict under 20ms latency and avoid cold starts",
-  "Need third party marketplace plugins and custom extensions",
-  "Tight budget and small team of 2 developers",
+  "My team is growing and we need to release changes separately",
+  "Why might separate services not be a good fit?",
+  "It must respond quickly, even after periods of no use",
+  "Outside developers need to add their own features",
+  "We have a small team and a tight budget",
 ];
 
 class ClientInputValidator {
   validateForm(data) {
     const errors = [];
     if (!data.systemName || data.systemName.trim().length < 2) {
-      errors.push("Please enter a system name (at least 2 characters).");
+      errors.push("Please enter a project name (at least 2 characters).");
     }
     if (!data.domain || !data.domain.trim()) {
-      errors.push("Please select a target domain.");
+      errors.push("Please choose a project type.");
     }
     if (!data.functionalNeeds || data.functionalNeeds.trim().length < 15) {
-      errors.push("Please describe your functional needs in at least 15 characters.");
+      errors.push("Please tell us what the project should do (at least 15 characters).");
     }
     return { valid: errors.length === 0, errors };
   }
@@ -117,13 +117,13 @@ class RecommendationDashboardView {
   }
 
   renderResults(responsePayload) {
-    const { report, piiWarnings, kbLatencyMs, quota } = responsePayload;
+    const { report, piiWarnings, quota } = responsePayload;
     document.getElementById("emptyState").classList.add("hidden");
     document.getElementById("resultsContainer").classList.remove("hidden");
 
     const piiBox = document.getElementById("piiAlertBox");
     if (piiWarnings && piiWarnings.length > 0) {
-      piiBox.innerHTML = `<strong>Privacy Protection Active:</strong> Potential sensitive items (${escapeHtml(piiWarnings.join(", "))}) were automatically masked before prompt synthesis.`;
+      piiBox.innerHTML = "<strong>Private details hidden:</strong> We removed possible sensitive information before creating your plan.";
       piiBox.classList.remove("hidden");
     } else {
       piiBox.classList.add("hidden");
@@ -137,13 +137,8 @@ class RecommendationDashboardView {
       followUpBanner.classList.add("hidden");
     }
 
-    const tel = report.telemetry;
     document.getElementById("telemetryStrip").innerHTML = `
-      <span class="telemetry_item"><strong>Engine:</strong> ${escapeHtml(tel.providerUsed)}</span>
-      <span class="telemetry_item"><strong>KB Lookup:</strong> ${escapeHtml(kbLatencyMs)} ms</span>
-      <span class="telemetry_item"><strong>Prompt:</strong> ${escapeHtml(tel.promptVersion)}</span>
-      <span class="telemetry_item"><strong>Cache:</strong> ${tel.cacheHit ? "Exact Hit" : "Fresh Synthesis"}</span>
-      <span class="telemetry_item"><strong>Budget:</strong> $${Number(quota.spentUsd || 0).toFixed(2)} of $${Number(quota.budgetCapUsd || 100).toFixed(0)}</span>
+      <span class="telemetry_item"><strong>Budget used:</strong> $${Number(quota.spentUsd || 0).toFixed(2)} of $${Number(quota.budgetCapUsd || 100).toFixed(0)}</span>
     `;
 
     this.renderSpotlight(report.candidates[0]);
@@ -183,9 +178,11 @@ class RecommendationDashboardView {
       .map((c) => `<span class="caution_chip">${escapeHtml(c)}</span>`)
       .join("");
     const strengthsHtml = (opt.strengths || [])
+      .slice(0, 3)
       .map((s) => `<li>${escapeHtml(s)}</li>`)
       .join("");
     const weaknessesHtml = (opt.weaknesses || [])
+      .slice(0, 3)
       .map((w) => `<li>${escapeHtml(w)}</li>`)
       .join("");
     const stacksHtml = (opt.curatedStacks || [])
@@ -193,10 +190,10 @@ class RecommendationDashboardView {
         (st) => `
       <div class="stack_card">
         <strong>${escapeHtml(st.name)}</strong>
-        <div><b>Frontend:</b> ${escapeHtml(st.frontend)}</div>
-        <div><b>Backend:</b> ${escapeHtml(st.backend)}</div>
-        <div><b>Database:</b> ${escapeHtml(st.database)}</div>
-        <div><b>Infra:</b> ${escapeHtml(st.infra)}</div>
+        <div><b>Website:</b> ${escapeHtml(st.frontend)}</div>
+        <div><b>App server:</b> ${escapeHtml(st.backend)}</div>
+        <div><b>Data storage:</b> ${escapeHtml(st.database)}</div>
+        <div><b>Hosting:</b> ${escapeHtml(st.infra)}</div>
         <div class="muted_text mt_xs">${escapeHtml(st.rationale)}</div>
       </div>`
       )
@@ -208,7 +205,7 @@ class RecommendationDashboardView {
       <article class="card spotlight_card">
         <div class="spotlight_top">
           <div>
-            <span class="rank_tag">Rank 1 · Primary Architecture Recommendation</span>
+            <span class="rank_tag">Best fit</span>
             <h2 class="style_heading">${escapeHtml(opt.styleName)}</h2>
             <span class="muted_text">${escapeHtml(opt.shortTag)}</span>
           </div>
@@ -216,7 +213,7 @@ class RecommendationDashboardView {
             ${this.renderRadialRing(opt.matchScore)}
             <div class="radial_meta">
               <strong>${escapeHtml(opt.matchScore)}% Fit</strong>
-              <span>${escapeHtml(opt.confidence)} Confidence</span>
+              <span>${escapeHtml(opt.confidence)} confidence</span>
             </div>
           </div>
         </div>
@@ -227,27 +224,27 @@ class RecommendationDashboardView {
 
         <div class="detail_split">
           <div class="sub_panel">
-            <h4>Core Strengths</h4>
+            <h4>What works well</h4>
             <ul class="clean_list">${strengthsHtml}</ul>
           </div>
           <div class="sub_panel">
-            <h4>Tradeoff Weaknesses</h4>
+            <h4>Things to consider</h4>
             <ul class="clean_list">${weaknessesHtml}</ul>
           </div>
         </div>
 
         <div class="sub_panel">
-          <h4>Curated Technology Stacks (US 04)</h4>
+          <h4>Suggested tools</h4>
           <div class="stacks_grid">${stacksHtml}</div>
         </div>
 
         <div class="diagram_box">
-          <div class="section_label mb_xs">Component Topology Overview (US 10)</div>
+          <div class="section_label mb_xs">How the parts fit together</div>
           ${diagramHtml}
         </div>
 
         <div class="citation_footer">
-          <span><strong>Source Citation:</strong> ${escapeHtml(opt.citation.literatureSource)}</span>
+          <span><strong>Source:</strong> ${escapeHtml(opt.citation.literatureSource)}</span>
           <span><strong>Reviewed:</strong> ${escapeHtml(opt.citation.reviewDate)}</span>
         </div>
       </article>`;
@@ -268,9 +265,9 @@ class RecommendationDashboardView {
             (st) => `
           <div class="stack_card mt_sm">
             <strong>${escapeHtml(st.name)}</strong>
-            <div><b>Frontend:</b> ${escapeHtml(st.frontend)}</div>
-            <div><b>Backend:</b> ${escapeHtml(st.backend)}</div>
-            <div><b>Database:</b> ${escapeHtml(st.database)}</div>
+            <div><b>Website:</b> ${escapeHtml(st.frontend)}</div>
+            <div><b>App server:</b> ${escapeHtml(st.backend)}</div>
+            <div><b>Data storage:</b> ${escapeHtml(st.database)}</div>
           </div>`
           )
           .join("");
@@ -282,7 +279,7 @@ class RecommendationDashboardView {
           <div>
             <div class="runner_top">
               <div>
-                <span class="rank_tag rank_tag_alt">Rank ${rankNum} · Alternative</span>
+                <span class="rank_tag rank_tag_alt">Another option</span>
                 <h3 class="runner_title">${escapeHtml(opt.styleName)}</h3>
                 <span class="muted_text">${escapeHtml(opt.shortTag)}</span>
               </div>
@@ -304,7 +301,7 @@ class RecommendationDashboardView {
 
           <div>
             <button type="button" class="chip_btn details_toggle" data-target="${detailId}">
-              Show Stack and Topology
+              See suggested tools
             </button>
             <div class="citation_footer">
               <span><strong>Citation:</strong> ${escapeHtml(opt.citation.literatureSource)}</span>
@@ -318,7 +315,7 @@ class RecommendationDashboardView {
       btn.addEventListener("click", () => {
         const targetEl = document.getElementById(btn.getAttribute("data-target"));
         const isHidden = targetEl.classList.toggle("hidden");
-        btn.textContent = isHidden ? "Show Stack and Topology" : "Hide Stack and Topology";
+        btn.textContent = isHidden ? "See suggested tools" : "Hide details";
       });
     });
   }
@@ -381,14 +378,14 @@ class RecommendationDashboardView {
       : "";
 
     wrap.innerHTML = `
-      <svg width="336" height="284" viewBox="0 0 336 284" role="img" aria-label="Quality Attribute Radar Comparison">
+      <svg width="336" height="284" viewBox="0 0 336 284" role="img" aria-label="Your goals compared with the best fit">
         ${ringPolygons}
         ${axisLines}
         ${userPoly}
         ${stylePoly}
       </svg>
       <div class="radar_legend">
-        <span><i class="legend_dot" style="background:#b27848"></i>Your Priorities</span>
+        <span><i class="legend_dot" style="background:#b27848"></i>Your goals</span>
         <span><i class="legend_dot" style="background:#6d4325"></i>${escapeHtml(topCandidate.styleName)}</span>
       </div>`;
   }
@@ -438,7 +435,7 @@ class RecommendationDashboardView {
       })
       .join("");
     table.innerHTML = `
-      <thead><tr><th>Evaluation Criterion</th>${headerCells}</tr></thead>
+      <thead><tr><th>What matters</th>${headerCells}</tr></thead>
       <tbody>${bodyRows}</tbody>`;
   }
 }
@@ -682,7 +679,7 @@ class RequirementFormComponent {
 
       const submitBtn = document.getElementById("submitBtn");
       submitBtn.disabled = true;
-      submitBtn.innerHTML = `<span class="spinner spinner_sm"></span><span>Analyzing Architecture</span>`;
+      submitBtn.innerHTML = `<span class="spinner spinner_sm"></span><span>Finding your best options</span>`;
       const stopLoading = startLoadingSequence();
 
       try {
@@ -701,12 +698,12 @@ class RequirementFormComponent {
         this.dashboardView.renderResults(data);
         document.getElementById("feedbackStatus").classList.add("hidden");
         scrollToResults();
-        showToast(`Top match: ${data.report.candidates[0].styleName}`, "success");
+        showToast(`Best fit: ${data.report.candidates[0].styleName}`, "success");
       } catch (err) {
         stopLoading(false);
       } finally {
         submitBtn.disabled = false;
-        submitBtn.innerHTML = `<span>Predict Best Architecture</span><span class="cta_arrow" aria-hidden="true">&#8594;</span>`;
+        submitBtn.innerHTML = `<span>Find a good plan</span><span class="cta_arrow" aria-hidden="true">&#8594;</span>`;
       }
     });
 
@@ -800,10 +797,10 @@ const TAB_PATHS = {
   accountView: "/app/account",
 };
 const TAB_TITLES = {
-  advisorView: "Advisor Studio",
-  kbView: "Knowledge Base",
+  advisorView: "Plan a system",
+  kbView: "Ways to build",
   historyView: "History",
-  pipelineView: "AI Pipeline",
+  pipelineView: "How we build",
   accountView: "My Account",
 };
 
@@ -885,10 +882,10 @@ class OpsView {
     const [metrics, run] = await Promise.all([api("/api/metrics"), api("/api/pipeline/latest")]);
     const errPct = (Number(metrics.errorRate || 0) * 100).toFixed(2);
     document.getElementById(this.ids.kpis).innerHTML = [
-      kpiTile("Version", `v${metrics.version}`, `${metrics.environment} · ${metrics.gitSha}`),
-      kpiTile("Uptime", formatUptime(metrics.uptimeSeconds), "since last deploy"),
-      kpiTile("API p95 latency", `${metrics.latencyMs ? Number(metrics.latencyMs.p95).toFixed(1) : 0} ms`, `${metrics.latencyMs ? metrics.latencyMs.samples : 0} samples`, metrics.latencyMs && metrics.latencyMs.p95 > 300 ? "warn" : "good"),
-      kpiTile("Error rate", `${errPct}%`, `${metrics.requestsTotal} requests served`, Number(errPct) > 1 ? "warn" : "good"),
+      kpiTile("App version", `v${metrics.version}`, `${metrics.environment} · ${metrics.gitSha}`),
+      kpiTile("Time online", formatUptime(metrics.uptimeSeconds), "since last update"),
+      kpiTile("Typical response time", `${metrics.latencyMs ? Number(metrics.latencyMs.p95).toFixed(1) : 0} ms`, "recent requests", metrics.latencyMs && metrics.latencyMs.p95 > 300 ? "warn" : "good"),
+      kpiTile("Requests with errors", `${errPct}%`, `${metrics.requestsTotal} requests`, Number(errPct) > 1 ? "warn" : "good"),
     ].join("");
     this.renderRun(run);
   }
@@ -898,8 +895,8 @@ class OpsView {
     const insightsEl = document.getElementById(this.ids.insights);
     const meta = document.getElementById(this.ids.meta);
     if (!run || run.available === false || !run.stages) {
-      meta.textContent = "No run yet";
-      stagesEl.innerHTML = `<p class="muted_text">Run the local pipeline with python ci/run_pipeline.py to populate this view.</p>`;
+      meta.textContent = "No checks yet";
+      stagesEl.innerHTML = `<p class="muted_text">There are no recent checks to show.</p>`;
       insightsEl.innerHTML = "";
       return;
     }
@@ -942,7 +939,7 @@ class AccountView {
     const me = await api("/api/auth/me");
     if (!me.authenticated) return;
     const u = me.user;
-    const roleNames = { architect: "Software Architect", developer: "Developer", student: "Student", manager: "Engineering Manager" };
+    const roleNames = { architect: "Architect", developer: "Developer", student: "Student", manager: "Team lead" };
     document.getElementById("profileAvatar").textContent = initials(u.fullName);
     document.getElementById("profileName").textContent = u.fullName;
     document.getElementById("profileEmail").textContent = u.email;
@@ -1103,7 +1100,7 @@ async function refreshHealth() {
   try {
     const h = await api("/api/health");
     document.getElementById("healthText").textContent = h.status === "healthy" ? "All systems normal" : "Degraded";
-    document.getElementById("footerVersion").textContent = `Version ${h.version} · ${h.environment} · build ${h.gitSha}`;
+    document.getElementById("footerVersion").textContent = `Service status: ${h.status}`;
     badge.classList.toggle("pill_bad", h.status !== "healthy");
   } catch (err) {
     document.getElementById("healthText").textContent = "Offline";
@@ -1115,19 +1112,19 @@ async function refreshHealth() {
 
 const SITE_PAGES = { "/": "home", "/styles": "styles", "/platform": "platform" };
 const SITE_TITLES = {
-  home: "AI Architecture Advisor · Evidence based software architecture",
-  styles: "Architecture Styles Library · AI Architecture Advisor",
-  platform: "AI Pipeline and Platform · AI Architecture Advisor",
+  home: "Architecture Advisor · Plan with confidence",
+  styles: "Ways to Build Software · Architecture Advisor",
+  platform: "How We Build · Architecture Advisor",
 };
 const CAP_LABELS = {
-  scalability: "Scalability",
-  security: "Security",
-  performance: "Performance",
-  maintainability: "Maintainability",
-  extensibility: "Extensibility",
-  simplicity: "Simplicity",
-  consistency: "Consistency",
-  faultIsolation: "Fault isolation",
+  scalability: "More users",
+  security: "Protect data",
+  performance: "Quick response",
+  maintainability: "Easy to maintain",
+  extensibility: "Easy to change",
+  simplicity: "Keep it simple",
+  consistency: "Keep in sync",
+  faultIsolation: "Limit failures",
 };
 
 const SiteData = {
@@ -1156,6 +1153,26 @@ function capBars(caps, keys) {
     .join("");
 }
 
+const SIMPLE_STYLE_COPY = {
+  "Client Server Jamstack (Static Edge)": { title: "Fast websites", summary: "Quick pages with useful features." },
+  "Event Driven Architecture": { title: "Live updates", summary: "Parts respond when something happens." },
+  "Hexagonal (Ports and Adapters)": { title: "Flexible app design", summary: "Keep core features easy to change." },
+  "Layered Architecture (N Tier)": { title: "Clear app sections", summary: "Give each part a simple job." },
+  "Microkernel (Plugin) Architecture": { title: "Apps with add ons", summary: "Add features without changing the core." },
+  "Microservices Architecture": { title: "Separate app parts", summary: "Parts can change on their own." },
+  "Modular Monolith": { title: "One organized app", summary: "A simple start with clear sections." },
+  "Pipe and Filter Architecture": { title: "Step by step", summary: "Move information through clear stages." },
+  "Serverless Architecture (FaaS)": { title: "On demand tasks", summary: "Run work only when it is needed." },
+  "Space Based Architecture": { title: "For busy moments", summary: "Spread work when many people arrive." },
+};
+
+function simpleStyleCopy(pattern) {
+  return SIMPLE_STYLE_COPY[pattern.styleName] || {
+    title: pattern.styleName,
+    summary: pattern.shortTag,
+  };
+}
+
 const HomePage = {
   loaded: false,
 
@@ -1169,8 +1186,13 @@ const HomePage = {
       .map(
         (p, idx) => `
         <button type="button" class="demo_tab ${idx === 0 ? "active" : ""}" role="tab" data-preset="${escapeHtml(p.id)}">
-          <strong>${escapeHtml(p.label)}</strong>
-          <span>${escapeHtml(p.domain)}</span>
+          <strong>${escapeHtml({
+            assignment_advisor: "Student project",
+            enterprise_marketplace: "Growing online shop",
+            iot_telemetry: "Connected devices",
+            fintech_compliance: "Banking app",
+            plugin_workflow: "App with add ons",
+          }[p.id] || p.label)}</strong>
         </button>`
       )
       .join("");
@@ -1183,20 +1205,21 @@ const HomePage = {
     });
     if (presets[0]) this.runDemo(presets[0].id);
 
-    document.getElementById("stylePreviewRow").innerHTML = kb
-      .map(
-        (p) => `
+    document.getElementById("stylePreviewRow").innerHTML = kb.slice(0, 5)
+      .map((p) => {
+        const copy = simpleStyleCopy(p);
+        return `
         <a href="/styles" class="style_pill_card">
-          <strong>${escapeHtml(p.styleName)}</strong>
-          <span>${escapeHtml(p.shortTag)}</span>
-        </a>`
-      )
+          <strong>${escapeHtml(copy.title)}</strong>
+          <span>${escapeHtml(copy.summary)}</span>
+        </a>`;
+      })
       .join("");
   },
 
   async runDemo(presetId) {
     const box = document.getElementById("demoResult");
-    box.innerHTML = `<div class="demo_loading"><span class="spinner"></span><span>Ranking ten styles</span></div>`;
+    box.innerHTML = `<div class="demo_loading"><span class="spinner"></span><span>Finding a good fit</span></div>`;
     const [data] = await Promise.all([
       api("/api/preview", { method: "POST", body: { presetId } }),
       new Promise((r) => setTimeout(r, 450)),
@@ -1209,39 +1232,39 @@ const HomePage = {
     const sizes = { small: "Small team", medium: "Medium team", growing: "Growing team", large: "Large team" };
     const budgets = { low: "Low budget", moderate: "Moderate budget", high: "High budget" };
     const [first, ...rest] = data.top;
+    const firstCopy = simpleStyleCopy(first);
     box.innerHTML = `
       <div class="demo_meta">
         <span class="badge_soft">${escapeHtml(sizes[sc.teamSize] || sc.teamSize)}</span>
         <span class="badge_soft">${escapeHtml(budgets[sc.budget] || sc.budget)}</span>
-        <span class="badge_soft">${escapeHtml(sc.domain)}</span>
-        <span class="demo_latency">Ranked in ${escapeHtml(data.kbLatencyMs)} ms</span>
       </div>
       <div class="demo_winner">
         <div>
-          <span class="rank_tag">Top recommendation</span>
-          <h3>${escapeHtml(first.styleName)}</h3>
-          <p class="muted_text">${escapeHtml(first.shortTag)} · ${escapeHtml(first.confidence)} confidence</p>
+          <span class="rank_tag">Best fit</span>
+          <h3>${escapeHtml(firstCopy.title)}</h3>
+          <p class="muted_text">${escapeHtml(firstCopy.summary)}</p>
           <div class="drivers_wrap">${first.fitDrivers.map((d) => `<span class="driver_chip">${escapeHtml(d)}</span>`).join("")}</div>
         </div>
         <div class="demo_score"><strong>${escapeHtml(first.matchScore)}%</strong><span>fit</span></div>
       </div>
       <div class="demo_runners">
         ${rest
-          .map(
-            (r, i) => `
+          .map((r, i) => {
+            const copy = simpleStyleCopy(r);
+            return `
           <div class="demo_runner">
             <span class="demo_runner_rank">#${i + 2}</span>
             <div class="demo_runner_body">
-              <div class="demo_runner_head"><strong>${escapeHtml(r.styleName)}</strong><b>${escapeHtml(r.matchScore)}%</b></div>
+              <div class="demo_runner_head"><strong>${escapeHtml(copy.title)}</strong><b>${escapeHtml(r.matchScore)}%</b></div>
               <div class="score_bar_track"><div class="score_bar_fill grow_bar" style="width:${Number(r.matchScore)}%"></div></div>
             </div>
           </div>`
-          )
+          })
           .join("")}
       </div>
       <div class="demo_footer">
-        <span class="muted_text">Want stacks, tradeoffs, diagrams and a PDF report for your own system?</span>
-        <a href="/signup" class="btn_primary">Run my own system <span aria-hidden="true">&#8594;</span></a>
+        <span class="muted_text">Want a plan for your idea?</span>
+        <a href="/signup" class="btn_primary">Try your idea <span aria-hidden="true">&#8594;</span></a>
       </div>`;
   },
 };
@@ -1383,11 +1406,11 @@ function showShell(name) {
 function updateSiteNavForUser(user) {
   const html = user
     ? `<a href="/app" class="btn_primary nav_cta">Open studio <span aria-hidden="true">&#8594;</span></a>`
-    : `<a href="/login" class="nav_ghost">Log in</a><a href="/signup" class="btn_primary nav_cta">Get started free</a>`;
+    : `<a href="/login" class="nav_ghost">Log in</a><a href="/signup" class="btn_primary nav_cta">Try it free</a>`;
   document.getElementById("siteNavActions").innerHTML = html;
   document.getElementById("mobileMenuActions").innerHTML = user
     ? `<a href="/app" class="btn_primary">Open studio</a>`
-    : `<a href="/login" class="btn_secondary">Log in</a><a href="/signup" class="btn_primary">Get started free</a>`;
+    : `<a href="/login" class="btn_secondary">Log in</a><a href="/signup" class="btn_primary">Try it free</a>`;
 }
 
 const Router = {
